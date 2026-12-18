@@ -1,0 +1,39 @@
+! Selected running configuration for review only. Credentials and device identifiers omitted.
+!
+hostname PTA-RTR
+!
+ip ssh version 2
+!
+ip domain-name mzansi.test
+!
+interface GigabitEthernet0/0
+ description PTA LAN
+ ip address 10.10.20.1 255.255.255.0
+ ip helper-address 10.10.100.20
+!
+interface GigabitEthernet0/1
+ description Shared WAN
+ ip address 10.10.200.2 255.255.255.0
+!
+interface GigabitEthernet0/2
+ shutdown
+!
+interface Vlan1
+ shutdown
+!
+router ospf 1
+ router-id 2.2.2.2
+ log-adjacency-changes
+ passive-interface GigabitEthernet0/0
+ network 10.10.20.0 0.0.0.255 area 0
+ network 10.10.200.0 0.0.0.255 area 0
+!
+access-list 10 permit host 10.10.100.99
+!
+access-list 10 deny any
+!
+line vty 0 4
+ access-class 10 in
+ exec-timeout 5 0
+ login local
+ transport input ssh

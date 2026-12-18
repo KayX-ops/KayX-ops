@@ -1,0 +1,45 @@
+! Selected running configuration for review only. Credentials and device identifiers omitted.
+!
+hostname AZURE-GW
+!
+ip ssh version 2
+!
+ip domain-name mzanzi.test
+!
+interface GigabitEthernet0/0
+ description WAN Connection
+ ip address 10.10.200.5 255.255.255.0
+!
+interface GigabitEthernet0/1
+ description Azure Data Centre LAN
+ ip address 10.10.100.1 255.255.255.0
+ ip access-group 110 out
+!
+interface GigabitEthernet0/2
+ shutdown
+!
+interface Vlan1
+ shutdown
+!
+router ospf 1
+ router-id 5.5.5.5
+ log-adjacency-changes
+ passive-interface GigabitEthernet0/1
+ network 10.10.200.0 0.0.0.255 area 0
+ network 10.10.100.0 0.0.0.255 area 0
+!
+access-list 110 deny tcp 10.10.20.0 0.0.0.255 host 10.10.100.50 eq ftp
+!
+access-list 110 deny tcp 10.10.20.0 0.0.0.255 host 10.10.100.50 eq 20
+!
+access-list 110 permit ip any any
+!
+access-list 10 permit host 10.10.100.99
+!
+access-list 10 deny any
+!
+line vty 0 4
+ access-class 10 in
+ exec-timeout 5 0
+ login local
+ transport input ssh
