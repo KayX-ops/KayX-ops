@@ -1,4 +1,4 @@
-![Michael Kopano Matthews — Pretoria, South Africa. Network support and software development.](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/profile/metro.svg)
+![Michael Kopano Matthews — Pretoria, South Africa. Network support and software development.](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/profile/metro-motion.svg)
 
 **Open to junior network support, NOC and software development roles** · Pretoria, South Africa
 

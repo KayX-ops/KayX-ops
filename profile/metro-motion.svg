@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 290" width="1200" height="290" role="img" aria-labelledby="title desc">
+<title id="title">Michael Kopano Matthews · Pretoria</title>
+<desc id="desc">Network support and software development. Packets travel along a stylised three-city network linking Cape Town, Pretoria and Johannesburg.</desc>
+<defs>
+ <linearGradient id="night" x2="1" y2=".22"><stop stop-color="#050e28"/><stop offset=".56" stop-color="#092563"/><stop offset="1" stop-color="#123b9e"/></linearGradient>
+ <radialGradient id="planet" cx=".65" cy=".36" r=".69"><stop stop-color="#2569e9"/><stop offset=".73" stop-color="#0c338f"/><stop offset=".94" stop-color="#0c246a"/><stop offset="1" stop-color="#1760c7"/></radialGradient>
+ <radialGradient id="halo"><stop stop-color="#37dfff" stop-opacity=".92"/><stop offset="1" stop-color="#217aff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="stream"><stop stop-color="#395de5" stop-opacity="0"/><stop offset=".57" stop-color="#5d97ff"/><stop offset="1" stop-color="#67fafa"/></linearGradient>
+ <pattern id="dust" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a1c6ff" opacity=".24"/></pattern>
+ <clipPath id="panel"><rect width="1200" height="290" rx="20"/></clipPath>
+ <clipPath id="orb"><circle r="117"/></clipPath>
+ <style>
+ .packet{animation:send 3s linear infinite}
+ .reverse{animation-direction:reverse;animation-duration:4s}
+ .spin{animation:turn 42s linear infinite}
+ .ring{animation:pulse 3s ease-out infinite}
+ .flow{animation:drift 8s ease-in-out infinite alternate}
+ @keyframes send{to{stroke-dashoffset:-200}}
+ @keyframes turn{to{transform:rotate(360deg)}}
+ @keyframes pulse{from{transform:scale(.55);opacity:.95}to{transform:scale(2.6);opacity:0}}
+ @keyframes drift{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
+ @media(prefers-reduced-motion:reduce){.packet,.spin,.ring,.flow{animation:none}}
+ </style>
+</defs>
+<g clip-path="url(#panel)">
+<rect width="1200" height="290" fill="url(#night)"/>
+<rect x="688" width="512" height="290" fill="url(#dust)"/>
+<circle cx="959" cy="146" r="215" fill="url(#halo)"/>
+<g class="flow" stroke="url(#stream)" fill="none" stroke-width="1.1" opacity=".47">
+<path d="M305 340 C630 180 678 392 890 183 S1110 5 1250 12"/>
+<path d="M305 337 C630 186 678 379 890 180 S1110 15 1250 20"/>
+<path d="M305 334 C630 192 678 366 890 177 S1110 25 1250 28"/>
+<path d="M305 331 C630 198 678 353 890 174 S1110 35 1250 36"/>
+<path d="M305 328 C630 204 678 340 890 171 S1110 45 1250 44"/>
+<path d="M305 325 C630 210 678 327 890 168 S1110 55 1250 52"/>
+<path d="M305 322 C630 216 678 314 890 165 S1110 65 1250 60"/>
+<path d="M305 319 C630 222 678 301 890 162 S1110 75 1250 68"/>
+<path d="M305 316 C630 228 678 288 890 159 S1110 85 1250 76"/>
+<path d="M305 313 C630 234 678 275 890 156 S1110 95 1250 84"/>
+<path d="M305 310 C630 240 678 262 890 153 S1110 105 1250 92"/>
+<path d="M305 307 C630 246 678 249 890 150 S1110 115 1250 100"/>
+<path d="M305 304 C630 252 678 236 890 147 S1110 125 1250 108"/>
+<path d="M305 301 C630 258 678 223 890 144 S1110 135 1250 116"/>
+<path d="M305 298 C630 264 678 210 890 141 S1110 145 1250 124"/>
+<path d="M305 295 C630 270 678 197 890 138 S1110 155 1250 132"/>
+<path d="M305 292 C630 276 678 184 890 135 S1110 165 1250 140"/>
+<path d="M305 289 C630 282 678 171 890 132 S1110 175 1250 148"/>
+<path d="M305 286 C630 288 678 158 890 129 S1110 185 1250 156"/>
+<path d="M305 283 C630 294 678 145 890 126 S1110 195 1250 164"/>
+<path d="M305 280 C630 300 678 132 890 123 S1110 205 1250 172"/>
+<path d="M305 277 C630 306 678 119 890 120 S1110 215 1250 180"/>
+<path d="M305 274 C630 312 678 106 890 117 S1110 225 1250 188"/>
+<path d="M305 271 C630 318 678 93 890 114 S1110 235 1250 196"/>
+</g>
+<g transform="translate(959 146)">
+<circle r="117" fill="url(#planet)" stroke="#84eaff" stroke-width="1.2"/>
+<g clip-path="url(#orb)" transform="rotate(19)" stroke="#82cdff" stroke-width=".85" fill="none" opacity=".42">
+<path d="M-120 -100 Q0 -58 120 -100"/>
+<path d="M-120 -80 Q0 -38 120 -80"/>
+<path d="M-120 -60 Q0 -18 120 -60"/>
+<path d="M-120 -40 Q0 2 120 -40"/>
+<path d="M-120 -20 Q0 22 120 -20"/>
+<path d="M-120 0 Q0 42 120 0"/>
+<path d="M-120 20 Q0 62 120 20"/>
+<path d="M-120 40 Q0 82 120 40"/>
+<path d="M-120 60 Q0 102 120 60"/>
+<path d="M-120 80 Q0 122 120 80"/>
+<path d="M-120 100 Q0 142 120 100"/>
+<ellipse rx="30.28" ry="117"/>
+<ellipse rx="58.50" ry="117"/>
+<ellipse rx="82.73" ry="117"/>
+<ellipse rx="101.32" ry="117"/>
+<ellipse rx="113.01" ry="117"/>
+<path d="M0 -117V117"/></g>
+<g class="spin">
+<circle r="128" stroke="#9ddaff" stroke-dasharray="1 7" stroke-width="3" opacity=".67" fill="none"/>
+<circle r="136" stroke="#ffcf43" stroke-dasharray="44 384" stroke-width="2" fill="none"/>
+<circle cx="-128" r="3.6" fill="white"/><circle cy="128" r="3" fill="#ffcf43"/>
+</g></g>
+<g fill="none" stroke-linecap="round"><path d="M816 197Q858 14 998 78" stroke="#ffd246" stroke-width="8" opacity=".11"/><path d="M816 197Q858 14 998 78" stroke="#ffd246" stroke-width="2.5"/>
+<path d="M816 197Q858 14 998 78" stroke="white" stroke-width="5" stroke-dasharray="13 187" class="packet" style="animation-delay:-1.8s"/>
+<path d="M816 197Q858 14 998 78" stroke="white" stroke-width="4" stroke-dasharray="3 197" class="packet reverse" style="animation-delay:-3.0s"/></g>
+<g fill="none" stroke-linecap="round"><path d="M998 78Q1160 71 1097 198" stroke="#87f6ff" stroke-width="8" opacity=".11"/><path d="M998 78Q1160 71 1097 198" stroke="#87f6ff" stroke-width="2.5"/>
+<path d="M998 78Q1160 71 1097 198" stroke="white" stroke-width="5" stroke-dasharray="13 187" class="packet" style="animation-delay:-2.3s"/>
+<path d="M998 78Q1160 71 1097 198" stroke="white" stroke-width="4" stroke-dasharray="3 197" class="packet reverse" style="animation-delay:-3.5s"/></g>
+<g fill="none" stroke-linecap="round"><path d="M816 197Q966 270 1097 198" stroke="#86faff" stroke-width="8" opacity=".11"/><path d="M816 197Q966 270 1097 198" stroke="#86faff" stroke-width="2.5"/>
+<path d="M816 197Q966 270 1097 198" stroke="white" stroke-width="5" stroke-dasharray="13 187" class="packet" style="animation-delay:-1.0s"/>
+<path d="M816 197Q966 270 1097 198" stroke="white" stroke-width="4" stroke-dasharray="3 197" class="packet reverse" style="animation-delay:-2.2s"/></g>
+<g transform="translate(816 197)"><circle r="11" fill="none" stroke="#ffdb66" stroke-width="1.2" class="ring" style="animation-delay:-0s"/><circle r="11" fill="#0b1b4a" stroke="#ffcf43" stroke-width="2"/><circle r="5" fill="#fff1aa"/>
+<text x="-64" y="6" fill="white" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="17" letter-spacing="2">CPT</text></g>
+<g transform="translate(998 78)"><circle r="11" fill="none" stroke="#ffdb66" stroke-width="1.2" class="ring" style="animation-delay:-1s"/><circle r="11" fill="#0b1b4a" stroke="#ffcf43" stroke-width="2"/><circle r="5" fill="#fff1aa"/>
+<text x="-19" y="-22" fill="white" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="17" letter-spacing="2">PTA</text></g>
+<g transform="translate(1097 198)"><circle r="11" fill="none" stroke="#ffdb66" stroke-width="1.2" class="ring" style="animation-delay:-2s"/><circle r="11" fill="#0b1b4a" stroke="#ffcf43" stroke-width="2"/><circle r="5" fill="#fff1aa"/>
+<text x="20" y="6" fill="white" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="17" letter-spacing="2">JHB</text></g>
+<g font-family="DejaVu Sans, sans-serif">
+<path stroke="#ffcc30" stroke-width="5" d="M52 70h46"/>
+<text x="114" y="76" font-size="16" letter-spacing="3" font-weight="bold" fill="#ffda60">PRETORIA  /  SOUTH AFRICA</text>
+<text x="48" y="155" font-size="49" font-weight="bold" fill="white" letter-spacing="-1.9">Michael Kopano Matthews</text>
+<text x="51" y="207" font-size="24" fill="#c9eaff">Network support  <tspan fill="#ffcf43">+</tspan>  Software development</text>
+</g></g></svg>
