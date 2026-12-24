@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="222" viewBox="0 0 1080 222" role="img" aria-labelledby="title">
+<title id="title">Michael Kopano Matthews | Pretoria, South Africa | Network support and software development</title>
+<defs>
+ <linearGradient id="sky"><stop stop-color="#071c51"/><stop offset="1" stop-color="#124fea"/></linearGradient>
+ <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#aedaff" opacity=".28"/></pattern>
+</defs>
+<rect width="1080" height="222" rx="18" fill="url(#sky)"/>
+<rect x="638" width="420" height="222" fill="url(#grid)"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#fff">
+ <path stroke="#ffcb31" stroke-width="5" d="M44 48h37"/>
+ <text x="95" y="53" font-size="15" letter-spacing="3" font-weight="bold" fill="#ffda54">PRETORIA  /  SOUTH AFRICA</text>
+ <text x="41" y="122" font-size="45" font-weight="bold" letter-spacing="-1.6">Michael Kopano Matthews</text>
+ <text x="45" y="168" font-size="22" fill="#e3f4ff">Network support  +  Software development</text>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+  <path d="M662 172h53l115-115h154" stroke="#ffcb31"/>
+  <path d="M689 57h55l115 115h145" stroke="#68edff"/>
+  <path d="M789 12v56l93 93v47" stroke="#c1afff" stroke-width="4"/>
+ </g>
+ <g fill="#fff" stroke="#09265c" stroke-width="4">
+  <circle cx="715" cy="172" r="10"/><circle cx="830" cy="57" r="10"/><circle cx="984" cy="57" r="10"/>
+  <circle cx="744" cy="57" r="10"/><circle cx="859" cy="172" r="10"/><circle cx="1004" cy="172" r="10"/>
+  <circle cx="788" cy="101" r="15" fill="#ffcb31"/>
+ </g>
+ <g font-size="15" font-weight="bold" letter-spacing="2"><text x="696" y="203">CPT</text><text x="963" y="35">PTA</text><text x="983" y="204">JHB</text></g>
+</g>
+</svg>

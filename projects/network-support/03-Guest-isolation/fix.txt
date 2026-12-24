@@ -1,0 +1,6 @@
+configure terminal
+access-list 111 deny ip any 10.3.20.0 0.0.0.255
+access-list 111 permit ip any any
+interface gi0/0
+ip access-group 111 in
+end

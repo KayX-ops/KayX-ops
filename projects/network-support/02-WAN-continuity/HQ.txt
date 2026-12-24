@@ -1,0 +1,17 @@
+enable
+configure terminal
+hostname HQ
+interface gi0/0
+ ip address 10.2.0.2 255.255.255.252
+ no shutdown
+ exit
+interface gi0/1
+ ip address 10.2.0.6 255.255.255.252
+ no shutdown
+ exit
+interface gi0/2
+ ip address 10.2.2.1 255.255.255.0
+ no shutdown
+ exit
+ip route 10.2.1.0 255.255.255.0 10.2.0.1
+end

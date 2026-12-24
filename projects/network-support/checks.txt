@@ -1,0 +1,31 @@
+Offline configuration model | No Cisco IOS or Packet Tracer execution
+PASS  01 before VLAN 10 gateway path -> True
+PASS  01 before VLAN 20 gateway path -> False
+PASS  01 after VLAN 10 gateway path -> True
+PASS  01 after VLAN 20 gateway path -> True
+PASS  01 rollback VLAN 10 gateway path -> True
+PASS  01 rollback VLAN 20 gateway path -> False
+PASS  02 baseline (out, return) -> ('10.2.0.2', '10.2.0.1')
+PASS  02 primary down before repair (out, return) -> ('10.2.0.6', 'no route')
+PASS  02 repaired, both up (out, return) -> ('10.2.0.2', '10.2.0.1')
+PASS  02 primary down after repair (out, return) -> ('10.2.0.6', '10.2.0.5')
+PASS  02 backup down (out, return) -> ('10.2.0.2', '10.2.0.1')
+PASS  02 both down (out, return) -> ('no route', 'no route')
+PASS  02 primary restored (out, return) -> ('10.2.0.2', '10.2.0.1')
+PASS  02 rollback, primary down (out, return) -> ('10.2.0.6', 'no route')
+PASS  03 before guest to staff .1 -> permit
+PASS  03 before guest to staff .10 -> permit
+PASS  03 before guest to staff .254 -> permit
+PASS  03 before gi0/0 to portal -> permit
+PASS  03 before gi0/1 to portal -> permit
+PASS  03 after guest to staff .1 -> deny
+PASS  03 after guest to staff .10 -> deny
+PASS  03 after guest to staff .254 -> deny
+PASS  03 after gi0/0 to portal -> permit
+PASS  03 after gi0/1 to portal -> permit
+PASS  03 rollback guest to staff .1 -> permit
+PASS  03 rollback guest to staff .10 -> permit
+PASS  03 rollback guest to staff .254 -> permit
+PASS  03 rollback gi0/0 to portal -> permit
+PASS  03 rollback gi0/1 to portal -> permit
+29 checks passed

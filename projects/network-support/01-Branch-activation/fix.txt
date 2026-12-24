@@ -1,0 +1,4 @@
+configure terminal
+interface gi0/1
+switchport trunk allowed vlan add 20
+end

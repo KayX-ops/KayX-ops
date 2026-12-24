@@ -1,0 +1,20 @@
+enable
+configure terminal
+hostname PROPERTY
+interface gi0/0
+ ip address 10.3.10.1 255.255.255.0
+ no shutdown
+ exit
+interface gi0/1
+ ip address 10.3.20.1 255.255.255.0
+ no shutdown
+ exit
+interface gi0/2
+ ip address 192.0.2.1 255.255.255.0
+ no shutdown
+ exit
+access-list 110 permit ip any any
+access-list 110 deny ip any 10.3.20.0 0.0.0.255
+interface gi0/0
+ ip access-group 110 in
+end

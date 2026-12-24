@@ -1,8 +1,28 @@
-# Michael Kopano Matthews
+![Michael Kopano Matthews — Pretoria, South Africa. Network support and software development.](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/profile/metro.svg)
 
-**Software developer · Pretoria, South Africa · Open to junior developer roles**
+**Open to junior network support, NOC and software development roles** · Pretoria, South Africa
 
-I build web applications with C#, ASP.NET Core, React and SQL Server. I completed my Diploma in ICT (Applications Development) at Sol Plaatje University. I’m also studying for the Cisco CCNA to better understand what happens between a browser and the services it depends on.
+I’m Michael. I studied ICT (Applications Development) at Sol Plaatje University and I’m preparing for the Cisco CCNA. I build web apps in C# and React, and I like tracing what happens between a user clicking a button and a server answering.
+
+## The wrong server said hello
+
+In [Mzansi Metro Connect](https://github.com/KayX-ops/KayX-ops/tree/main/projects/mzansi-metro-connect), the server welcomed my Cape Town FTP client, then rejected a username I knew existed. The clue was in the last octet. DNS sent me to **.40**, the mail server, which also had FTP enabled. The account lived on **.50**. After correcting the record I downloaded `metro.txt` from Cape Town.
+
+That was one of four cases I documented across a 22-device Packet Tracer network linking Johannesburg, Pretoria and Cape Town.
+
+[Network map](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/assets/topology.png) · [Incident journal](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/docs/incidents.md) · [Test evidence](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/docs/verification.md) · [Case study PDF](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/assets/Mzansi_Metro_Case_Study.pdf)
+
+## Three network support cases
+
+I wrote three small faults you can reproduce. Each one includes the starting configuration, a repair and a way to undo it.
+
+| Case | The question I wanted to answer |
+| --- | --- |
+| 🟦 [01 · Branch activation](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-support/01-Branch-activation) | Can I bring Finance online without dropping Sales from the trunk? |
+| 🟨 [02 · WAN continuity](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-support/02-WAN-continuity) | What happens if only one router knows the way back? |
+| 🟪 [03 · Guest isolation](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-support/03-Guest-isolation) | Why does a guest reach a staff PC when a deny rule is already there? |
+
+[Packet Tracer build guides](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-support) · [29 offline Python checks](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-support/checks.txt)
 
 ## Software development
 
@@ -18,13 +38,3 @@ I chose to check membership in the ASP.NET Core API on every workspace request. 
 | --- | --- | --- |
 | [Spaza Tech Management](https://github.com/KayX-ops/Spaza-Tech-Management) | An inventory and sales application for a spaza shop. | React, ASP.NET Core Web API, SQL Server |
 | [Service Delivery Tracker](https://github.com/KayX-ops/service-delivery-tracker) | A prototype that gives residents a reference number to track a reported issue through to resolution. | Python, Django, HTML, CSS |
-
-## Networking and troubleshooting
-
-### [Mzansi Metro Connect](https://github.com/KayX-ops/KayX-ops/tree/main/projects/mzansi-metro-connect)
-
-I connected Johannesburg, Pretoria and Cape Town in a 22-device Cisco Packet Tracer lab. I configured OSPF, centralised DHCP and DNS, and restricted router administration to a dedicated workstation.
-
-One FTP connection reached a server that rejected the username. A DNS lookup showed that the client was talking to the mail server, which also had FTP enabled. After correcting the record, I verified the file transfer from Cape Town.
-
-[Topology](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/assets/topology.png) · [Case study (PDF)](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/assets/Mzansi_Metro_Case_Study.pdf) · [Incident reports](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/docs/incidents.md) · [Test evidence](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/docs/verification.md)

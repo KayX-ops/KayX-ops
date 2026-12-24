@@ -1,0 +1,6 @@
+configure terminal
+interface gi0/0
+ip access-group 110 in
+exit
+no access-list 111
+end
