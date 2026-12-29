@@ -1,4 +1,6 @@
-![Michael Kopano Matthews — Pretoria, South Africa. Network support and software development.](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/profile/metro-motion.svg)
+[![Michael Kopano Matthews | 12 projects and cases, 6 CI jobs passed and 3 connected cities. Open the interactive engineering portfolio.](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/profile/engineering.svg)](https://kayx-ops.effortlessamity8.chatgpt.site/)
+
+**[Explore the interactive portfolio](https://kayx-ops.effortlessamity8.chatgpt.site/)** · [Technical skills](https://kayx-ops.effortlessamity8.chatgpt.site/#skills) · [Projects and investigations](https://kayx-ops.effortlessamity8.chatgpt.site/#projects) · [LinkedIn](https://www.linkedin.com/in/kopano-michael-5a77912a9/)
 
 **Open to junior network support, NOC and software development roles** · Pretoria, South Africa
 
@@ -57,4 +59,3 @@ I chose to check membership in the ASP.NET Core API on every workspace request. 
 | --- | --- | --- |
 | [Spaza Tech Management](https://github.com/KayX-ops/Spaza-Tech-Management) | An inventory and sales application for a spaza shop. | React, ASP.NET Core Web API, SQL Server |
 | [Service Delivery Tracker](https://github.com/KayX-ops/service-delivery-tracker) | A prototype that gives residents a reference number to track a reported issue through to resolution. | Python, Django, HTML, CSS |
-
