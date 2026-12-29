@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 [[ $EUID == 0 ]] || exit 1
 umask 077
-tmp=$(mktemp -d)
+tmp=$(mktemp -d /run/mzansi.XXXXXXXX)
 made=()
 close_lab(){
  for ns in "${made[@]}"; do

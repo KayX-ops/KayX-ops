@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: zabbix
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: ${LAB_DB:?set LAB_DB}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "zabbix"]
+      interval: 4s
+      timeout: 3s
+      retries: 25
+    networks: [lab]
+  server:
+    image: zabbix/zabbix-server-pgsql:alpine-7.0-latest
+    environment: &credentials
+      DB_SERVER_HOST: postgres
+      POSTGRES_DB: zabbix
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: ${LAB_DB:?set LAB_DB}
+      ZBX_CACHEUPDATEFREQUENCY: 10
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [lab]
+  web:
+    image: zabbix/zabbix-web-nginx-pgsql:alpine-7.0-latest
+    environment:
+      <<: *credentials
+      ZBX_SERVER_HOST: server
+      PHP_TZ: Africa/Johannesburg
+    depends_on: [server]
+    ports: ["127.0.0.1::8080"]
+    networks: [lab, frontend]
+  router:
+    build: .
+    environment:
+      READ_STRING: ${LAB_READ:?set LAB_READ}
+    networks: [lab]
+networks:
+  lab:
+    internal: true
+  frontend: {}
