@@ -19,7 +19,7 @@ ns edge sysctl -qw net.ipv4.ip_forward=1
 for n in edge isp; do
  if [[ "$n" == edge ]]; then
   id=1; dev=primary
-  extra='protocol static fallback { preference 50; ipv4; route 203.0.113.0/24 via 198.51.100.2; route 0.0.0.0/0 via 198.51.100.2; }'
+  extra='protocol static fallback { ipv4 { preference 50; }; route 203.0.113.0/24 via 198.51.100.2; route 0.0.0.0/0 via 198.51.100.2; }'
   export_rule='none'
  else
   id=2; dev=upstream
@@ -64,7 +64,7 @@ RULES
 fetch(){ ns customer curl --noproxy '*' -fsS --max-time 3 http://203.0.113.10:8080/; }
 nat primary
 path 192.0.2.2
-ns edge birdc -s "$tmp/edge.sock" show ospf neighbors | grep Full
+ns edge birdc -s "$tmp/edge.sock" show ospf neighbors | grep -i full
 fetch
 grep '192.0.2.1 ' "$tmp/access"
 echo 'PASS primary OSPF and translated HTTP'

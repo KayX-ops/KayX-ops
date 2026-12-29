@@ -10,4 +10,5 @@ trap cleanup EXIT
 docker compose up --build -d
 export LAB_PORT=$(docker compose port web 8080 | awk -F: '{print $NF}')
 export LAB_IP=$(docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$(docker compose ps -q router)")
+export LAB_IFINDEX=$(docker compose exec -T router cat /sys/class/net/eth0/ifindex)
 python3 commission.py
