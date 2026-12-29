@@ -1,0 +1,30 @@
+    1   0.000000      0.0.0.0 → 255.255.255.255 DHCP 342 DHCP Discover - Transaction ID 0xf434b72e
+    2   0.000223    192.0.2.1 → 192.0.2.25   DHCP 342 DHCP Offer    - Transaction ID 0xf434b72e
+    3   0.015000      0.0.0.0 → 255.255.255.255 DHCP 342 DHCP Request  - Transaction ID 0xf434b72e
+    4   0.015808    192.0.2.1 → 192.0.2.25   DHCP 342 DHCP ACK      - Transaction ID 0xf434b72e
+    5   0.042750 76:93:40:67:69:9e → ff:ff:ff:ff:ff:ff ARP 42 Who has 192.0.2.1? Tell 192.0.2.25
+    6   0.042763 0e:d5:53:d8:47:49 → 76:93:40:67:69:9e ARP 42 192.0.2.1 is at 0e:d5:53:d8:47:49
+    7   0.042768   192.0.2.25 → 192.0.2.1    ICMP 98 Echo (ping) request  id=0x0b66, seq=1/256, ttl=64
+    8   0.042777    192.0.2.1 → 192.0.2.25   ICMP 98 Echo (ping) reply    id=0x0b66, seq=1/256, ttl=64 (request in 7)
+    9   1.055053   192.0.2.25 → 192.0.2.1    ICMP 98 Echo (ping) request  id=0x0b66, seq=2/512, ttl=64
+   10   1.055071    192.0.2.1 → 192.0.2.25   ICMP 98 Echo (ping) reply    id=0x0b66, seq=2/512, ttl=64 (request in 9)
+   11   1.083086   192.0.2.25 → 192.0.2.1    DNS 72 Standard query 0x7ad2 A missing.test
+   12   1.083173    192.0.2.1 → 192.0.2.25   DNS 72 Standard query response 0x7ad2 No such name A missing.test
+   13   1.103723   192.0.2.25 → 192.0.2.1    DNS 94 Standard query 0x2b86 A portal.test OPT
+   14   1.103805    192.0.2.1 → 192.0.2.25   DNS 98 Standard query response 0x2b86 A portal.test A 192.0.2.1 OPT
+   15   1.131156   192.0.2.25 → 192.0.2.1    ICMP 98 Echo (ping) request  id=0x0b79, seq=1/256, ttl=64
+   16   2.142838   192.0.2.25 → 192.0.2.1    TCP 74 35180 → 8080 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=1318233458 TSecr=0 WS=1024
+   17   3.167022   192.0.2.25 → 192.0.2.1    TCP 74 [TCP Retransmission] 35180 → 8080 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=1318234483 TSecr=0 WS=1024
+   18   3.167089    192.0.2.1 → 192.0.2.25   TCP 74 8080 → 35180 [SYN, ACK] Seq=0 Ack=1 Win=65160 Len=0 MSS=1460 SACK_PERM TSval=2053830227 TSecr=1318234483 WS=1024
+   19   3.167118   192.0.2.25 → 192.0.2.1    TCP 66 35180 → 8080 [ACK] Seq=1 Ack=1 Win=64512 Len=0 TSval=1318234483 TSecr=2053830227
+   20   3.167219   192.0.2.25 → 192.0.2.1    HTTP 143 GET / HTTP/1.1 
+   21   3.167226    192.0.2.1 → 192.0.2.25   TCP 66 8080 → 35180 [ACK] Seq=1 Ack=78 Win=65536 Len=0 TSval=2053830227 TSecr=1318234483
+   22   3.182491    192.0.2.1 → 192.0.2.25   TCP 251 HTTP/1.0 200 OK  [TCP segment of a reassembled PDU]
+   23   3.182517   192.0.2.25 → 192.0.2.1    TCP 66 35180 → 8080 [ACK] Seq=78 Ack=186 Win=64512 Len=0 TSval=1318234498 TSecr=2053830242
+   24   3.182559    192.0.2.1 → 192.0.2.25   HTTP 86 HTTP/1.0 200 OK  (text/html)
+   25   3.182562   192.0.2.25 → 192.0.2.1    TCP 66 35180 → 8080 [ACK] Seq=78 Ack=206 Win=64512 Len=0 TSval=1318234498 TSecr=2053830242
+   26   3.182609    192.0.2.1 → 192.0.2.25   TCP 66 8080 → 35180 [FIN, ACK] Seq=206 Ack=78 Win=65536 Len=0 TSval=2053830242 TSecr=1318234498
+   27   3.182626   192.0.2.25 → 192.0.2.1    TCP 66 35180 → 8080 [FIN, ACK] Seq=78 Ack=207 Win=64512 Len=0 TSval=1318234498 TSecr=2053830242
+   28   3.182643    192.0.2.1 → 192.0.2.25   TCP 66 8080 → 35180 [ACK] Seq=207 Ack=79 Win=65536 Len=0 TSval=2053830242 TSecr=1318234498
+   29   3.198739   192.0.2.25 → 192.0.2.1    ICMP 98 Echo (ping) request  id=0x0b80, seq=1/256, ttl=64
+   30   3.198759    192.0.2.1 → 192.0.2.25   ICMP 98 Echo (ping) reply    id=0x0b80, seq=1/256, ttl=64 (request in 29)

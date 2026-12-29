@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['projects/network-engineering/**', '.github/workflows/mzansi-labs.yml']
+    paths: ['projects/network-engineering/**.sh', 'projects/network-engineering/**.py', 'projects/network-engineering/**.nft', 'projects/network-engineering/03-noc/zabbix/**', '.github/workflows/mzansi-labs.yml']
 permissions:
   contents: read
 jobs:
@@ -44,3 +44,18 @@ jobs:
         with:
           persist-credentials: false
       - run: bash projects/network-engineering/03-noc/zabbix/run.sh
+  routing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        lab: [01-campus/switching.sh, 02-isp/wan.sh]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y bird2 dnsmasq-base busybox nftables
+          sudo bash projects/network-engineering/${{ matrix.lab }}
