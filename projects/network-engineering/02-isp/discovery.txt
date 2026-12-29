@@ -1,0 +1,5 @@
+GitHub Actions job https://github.com/KayX-ops/KayX-ops/actions/runs/52558487038/job/162619200380
+Selected console lines in UTC
+2026-12-29T16:00:43.1925981Z Access-Concentrator: Pretoria
+2026-12-29T16:00:43.1926383Z        Service-Name: metro
+2026-12-29T16:00:43.1950884Z PASS PPPoE access concentrator discovery

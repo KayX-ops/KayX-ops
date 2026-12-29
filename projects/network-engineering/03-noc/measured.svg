@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 302" width="960" height="302" role="img" aria-label="Observed UDP responses by window. Two deliberate interruptions."><rect width="960" height="302" fill="#091c3a" rx="14"/><g font-family="Arial, sans-serif">
+<text x="32" y="35" font-size="15" fill="#ffce52" font-weight="700">PRETORIA    /    NETWORK OPERATIONS                                        CONTROLLED LINUX TEST</text>
+<text x="32" y="82" font-size="33" fill="#ffffff" font-weight="700">Two outages in ten seconds</text>
+<text x="33" y="112" font-size="18" fill="#bbd4ff" font-weight="500">Five UDP probes per window   •   Replies deliberately withheld by the test service</text>
+<rect x="33" y="222" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="33" y="204" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="33" y="186" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="33" y="168" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="33" y="150" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<text x="51" y="259" font-size="16" fill="#ffffff" font-weight="500">0</text>
+<rect x="97" y="222" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="97" y="204" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="97" y="186" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="97" y="168" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="97" y="150" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<text x="115" y="259" font-size="16" fill="#ffffff" font-weight="500">1</text>
+<rect x="161" y="222" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="161" y="204" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="161" y="186" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="161" y="168" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="161" y="150" rx="2" width="50" height="13" fill="#ffce52"/>
+<text x="179" y="259" font-size="16" fill="#ffffff" font-weight="500">2</text>
+<rect x="225" y="222" rx="2" width="50" height="13" fill="#ffce52"/>
+<rect x="225" y="204" rx="2" width="50" height="13" fill="#ffce52"/>
+<rect x="225" y="186" rx="2" width="50" height="13" fill="#ffce52"/>
+<rect x="225" y="168" rx="2" width="50" height="13" fill="#ffce52"/>
+<rect x="225" y="150" rx="2" width="50" height="13" fill="#ffce52"/>
+<text x="243" y="259" font-size="16" fill="#ffffff" font-weight="500">3</text>
+<rect x="289" y="222" rx="2" width="50" height="13" fill="#ffce52"/>
+<rect x="289" y="204" rx="2" width="50" height="13" fill="#ffce52"/>
+<rect x="289" y="186" rx="2" width="50" height="13" fill="#ffce52"/>
+<rect x="289" y="168" rx="2" width="50" height="13" fill="#ffce52"/>
+<rect x="289" y="150" rx="2" width="50" height="13" fill="#ffce52"/>
+<text x="307" y="259" font-size="16" fill="#ffffff" font-weight="500">4</text>
+<rect x="353" y="222" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="353" y="204" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="353" y="186" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="353" y="168" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="353" y="150" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<text x="371" y="259" font-size="16" fill="#ffffff" font-weight="500">5</text>
+<rect x="417" y="222" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="417" y="204" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="417" y="186" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="417" y="168" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="417" y="150" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<text x="435" y="259" font-size="16" fill="#ffffff" font-weight="500">6</text>
+<rect x="481" y="222" rx="2" width="50" height="13" fill="#ffce52"/>
+<rect x="481" y="204" rx="2" width="50" height="13" fill="#ffce52"/>
+<rect x="481" y="186" rx="2" width="50" height="13" fill="#ffce52"/>
+<rect x="481" y="168" rx="2" width="50" height="13" fill="#ffce52"/>
+<rect x="481" y="150" rx="2" width="50" height="13" fill="#ffce52"/>
+<text x="499" y="259" font-size="16" fill="#ffffff" font-weight="500">7</text>
+<rect x="545" y="222" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="545" y="204" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="545" y="186" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="545" y="168" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="545" y="150" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<text x="563" y="259" font-size="16" fill="#ffffff" font-weight="500">8</text>
+<rect x="609" y="222" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="609" y="204" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="609" y="186" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="609" y="168" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<rect x="609" y="150" rx="2" width="50" height="13" fill="#6fc6ff"/>
+<text x="627" y="259" font-size="16" fill="#ffffff" font-weight="500">9</text>
+<text x="688" y="169" font-size="30" fill="#ffffff" font-weight="700">34 / 50</text>
+<text x="688" y="192" font-size="16" fill="#6fc6ff" font-weight="500">Replies received</text>
+<text x="688" y="229" font-size="30" fill="#ffffff" font-weight="700">1.501 s</text>
+<text x="688" y="252" font-size="16" fill="#bbd4ff" font-weight="500">Mean detected recovery</text>
+<text x="33" y="286" font-size="13" fill="#6fc6ff" font-weight="700">BLUE    Reply received</text>
+<text x="223" y="286" font-size="13" fill="#ffce52" font-weight="700">YELLOW    No reply</text>
+<text x="435" y="286" font-size="14" fill="#bbd4ff" font-weight="500">Window 7 triggered escalation</text>
+</g></svg>

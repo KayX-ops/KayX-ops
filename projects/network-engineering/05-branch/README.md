@@ -7,6 +7,16 @@
 **Specialisations** · Network engineering, network operations and software development  
 **Professional development** · Cisco CCNA preparation in progress
 
+## Measured results · five isolated Linux systems
+
+[Run the lab](branch.sh) · [Inspect the recorded packet counters](observations.txt)
+
+Two WireGuard routers exchanged a handshake and both tunnel pings returned. The staff client reached internal HTTPS and the guest client reached the permitted public test portal. Guest connections to internal HTTPS and router SSH timed out. The input and guest forwarding deny counters each recorded three packets.
+
+A temporary SSH key could run only the firewall export command. The test saved the Pretoria rules through SSH, removed that lab table, restored it from the backup and checked staff HTTPS again. The backup is ephemeral. This tests firewall recovery, not a full router image restore. Both namespaces and all keys are removed on exit.
+
+## Design and manual checks
+
 The planned administrator address is 10.40.10.5. It belongs on staff0. The same source address arriving through guest0 must never grant management access.
 
 ### Follow the policy decision
@@ -19,7 +29,7 @@ The planned administrator address is 10.40.10.5. It belongs on staff0. The same 
 
 ---
 
-**Linux virtual routers, WireGuard and nftables.** Reference configuration pending VM tests. Can a guest reach the public portal without gaining access to the internal one?
+**Linux virtual routers, WireGuard and nftables.** The optional VM procedure below uses separate operator accounts. The automated test uses a forced-command key on an isolated router. Can a guest reach the public portal without gaining access to the internal one?
 
 ~~~mermaid
 flowchart LR

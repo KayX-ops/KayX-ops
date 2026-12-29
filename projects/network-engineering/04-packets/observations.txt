@@ -1,0 +1,14 @@
+GitHub Actions job https://github.com/KayX-ops/KayX-ops/actions/runs/52557493290/job/162615702390
+Selected console lines in UTC
+2026-12-29T15:55:01.2104917Z 30 packets captured
+2026-12-29T15:55:01.2105610Z 0 packets dropped by kernel
+2026-12-29T15:55:01.4460944Z PASS dhcp.option.dhcp == 1
+2026-12-29T15:55:01.5585609Z PASS dhcp.option.dhcp == 2
+2026-12-29T15:55:01.6752395Z PASS dhcp.option.dhcp == 3
+2026-12-29T15:55:01.7911680Z PASS dhcp.option.dhcp == 5
+2026-12-29T15:55:01.9081869Z PASS arp.opcode == 2
+2026-12-29T15:55:02.0247794Z PASS dns.flags.rcode == 3
+2026-12-29T15:55:02.1437226Z PASS icmp.type == 0
+2026-12-29T15:55:02.2592384Z PASS tcp.flags.syn == 1 && tcp.flags.ack == 1
+2026-12-29T15:55:02.3765144Z PASS tcp.analysis.retransmission
+2026-12-29T15:55:02.4893868Z PASS http.response.code == 200

@@ -7,6 +7,26 @@
 **Specialisations** · Network engineering, network operations and software development  
 **Professional development** · Cisco CCNA preparation in progress
 
+## Live capture · 30 frames
+
+**[Download the original Wireshark PCAP](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/projects/network-engineering/04-packets/pretoria-live.pcap)** · [Read frame summaries](frames.txt) · [TShark checks](observations.txt) · [Reproduce](capture.sh)
+
+This capture came from the client interface between two isolated Linux namespaces. A temporary rule dropped one ping and the first connection attempt. The kernel reported zero dropped capture packets.
+
+| Frames | What to check in Wireshark |
+|---|---|
+| 1–4 | DHCP Discover, Offer, Request and ACK for 192.0.2.25 |
+| 5–10 | ARP resolves the server, then two echo requests receive replies |
+| 11–14 | Compare missing.test (NXDOMAIN) with portal.test (192.0.2.1) |
+| 15 | One echo request has no corresponding reply |
+| 16–19 | The first SYN goes unanswered. Frame 17 retries after 1.024 seconds. SYN-ACK and ACK follow. |
+| 20–24 | The GET completes with HTTP 200 |
+| 29–30 | A fresh echo request succeeds after the rule is removed |
+
+The packet file establishes a retry. The [server-side rule](capture.sh) explains why it happened in this controlled experiment. The exercise below uses a different trace and different frame numbers.
+
+## Separate 19-frame training exercise
+
 The [Cape Town FTP incident](../../mzansi-metro-connect/docs/incidents.md) and this exercise show two different DNS failures. One returned a reachable but unintended host. The other returned an explicit negative response.
 
 ### Read the evidence in order
@@ -56,4 +76,4 @@ Run **python dns_trial.py** in this folder. The [test client and responder](dns_
 
 These are application payloads from a controlled local test. The PCAP above is generated separately. The responder is a minimal fixture for these exact requests.
 
-For a real comparison, capture only your own isolated lab adapter, run a lookup for a test name and ping your gateway. Stop the capture and compare the response code and sequence numbers. Keep raw personal traffic out of the repository.
+For an additional comparison, capture only your own isolated lab adapter, run a lookup for a test name and ping your gateway. Stop the capture and compare the response code and sequence numbers. Keep raw personal traffic out of the repository.

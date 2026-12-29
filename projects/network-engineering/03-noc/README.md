@@ -7,6 +7,26 @@
 **Specialisations** · Network engineering, network operations and software development  
 **Professional development** · Cisco CCNA preparation in progress
 
+## Zabbix detected a missing SNMP endpoint
+
+[Read the measured counters](observations.txt) · [Inspect commissioning](zabbix/commission.py) · [Run on a disposable Linux host](../RUN.md)
+
+Zabbix 7.0.33 polled the virtual endpoint’s active interface. The counter moved from 1,699 to 1,813 bytes over five seconds. That works out to 182.4 bits/s or 0.00182% of a nominal 10 Mbps budget. This small test measures polling traffic. It does not establish the capacity of the virtual link.
+
+The test paused the endpoint, waited for a 60-second missing-data trigger, resumed the endpoint and verified the trigger returned to OK. The alarm remained open for **44 seconds**. That interval excludes the time before detection. The test uses isolated SNMPv2c and automated teardown. The following UDP monitor and replay are independent experiments.
+
+![UDP responses by window](measured.svg)
+
+## Live Linux probes
+
+[Measured CSV](probes.csv) · [Run the monitor](live_linux.py)
+
+The monitor sent 50 UDP probes to a local responder in ten one-second windows. The responder deliberately withheld 16 replies. At window 2 one of five went missing. Windows 3 and 4 form one outage, and window 7 starts the second. A UDP syslog receiver confirmed delivery of the escalation when the second outage began.
+
+The first interval lasted 6.006 − 4.005 = 2.001 seconds. The second lasted 9.008 − 8.008 = 1.000 second. Mean detected recovery rounded to **1.501 seconds** across two incidents. The receive rate includes all loopback traffic. These are controlled application losses, not evidence of a damaged WAN.
+
+## Separate ten-minute replay
+
 At minute nine the dashboard says UP. A shift handover based only on that last reading misses a second outage five minutes after the first began.
 
 ### Reconstruct the shift
@@ -42,7 +62,7 @@ The last command starts an HTTP service on loopback, checks once per second and 
 
 A [repeat run](repeat.csv) measured 5068 − 3022 = **2046 ms**. Each run deliberately misses two polls. The two measurements differ by 44 ms. The polling interval limits timing precision. Neither test measures a physical circuit.
 
-### Zabbix and Linux integration plan · pending device validation
+### Extension to a physical router · pending
 
 1. On an isolated Linux Zabbix server, add a lab router with an SNMP interface and read-only SNMPv3 authPriv credentials stored outside Git. Link ICMP Ping and a compatible network device template.
 2. Collect icmpping, icmppingloss and icmppingsec every minute. Map ifName to the correct interface index before sampling ifHCInOctets. Divide the change in octets by elapsed seconds, multiply by eight and divide by link speed for utilisation. Skip resets as watch.py does.

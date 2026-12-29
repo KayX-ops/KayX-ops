@@ -4,22 +4,22 @@
 
 I’m Michael, based in Pretoria. I completed a **Diploma in ICT (Applications Development), NQF 6** at Sol Plaatje University. My focus is network engineering, network operations and software development. I’m studying for the Cisco CCNA.
 
-My [five network walkthroughs](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering) are credited to **Kopano Michael Matthews**. Start with the [Cape Town FTP transfer](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/evidence/ftp-download.webp) and the [DNS test that recreates the wrong answer](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/04-packets).
+[Read the two-page network lab report](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/Mzansi_Network_Lab_Results.pdf) · [Inspect the 30-frame capture](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/04-packets/frames.txt) · [See the six passing Linux checks](https://github.com/KayX-ops/KayX-ops/actions/runs/52558487038)
 
 | Selected work | What you can see without installing anything |
 | --- | --- |
-| **[Network engineering · 5 labs](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering)** | [NOC replay and local outage test](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc) · [Wireshark investigation](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/04-packets) · [Campus](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/01-campus) · [ISP](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/02-isp) · [Secure branch](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/05-branch) |
+| **[Network engineering · 5 labs](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering)** | [Zabbix and outage tests](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc) · [Wireshark investigation](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/04-packets) · [Campus](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/01-campus) · [ISP](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/02-isp) · [Secure branch](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/05-branch) |
 | **Network support** · Mzansi Metro Connect | [Four-page case study](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/assets/Mzansi_Metro_Case_Study.pdf) · [OSPF route recovery](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/evidence/ospf-recovery.png) |
 | **IT support** · Packet Tracer labs | [Three troubleshooting exercises](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-support) with fixes and rollback steps |
 | **Software development** · Mzansi CloudOps 365 | [Dashboard screenshot](https://github.com/KayX-ops/MzansiCloudOps365/blob/main/docs/images/overview.png) · [Source code](https://github.com/KayX-ops/MzansiCloudOps365) · [Test results](https://github.com/KayX-ops/MzansiCloudOps365/blob/main/TESTING.md) |
 
-## How long was the branch offline?
+## The router could ping. The customer still couldn’t connect.
 
-[![Pretoria WAN replay with two simulated outages](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/projects/network-engineering/03-noc/preview.svg)](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc)
+The backup route was working, but the translation rule still pointed to the failed interface. The customer’s request timed out after 3,002 ms. After a manual PAT change, the provider saw [HTTP 200 from the backup address](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/02-isp/observations.txt).
 
-The [simulated branch timeline](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc) ends with the link up. Scroll back to minutes three and eight and you’ll see why the incident still needs attention. The second failure triggers an escalation.
+[![Measured replies from a controlled UDP probe test](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/projects/network-engineering/03-noc/measured.svg)](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/03-noc/probes.csv)
 
-I keep the [local HTTP measurements](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/03-noc/repeat.csv) separate from that replay. The monitor deliberately takes a temporary service offline for two polls. You can run it without a router or a cloud account.
+In a separate [Zabbix test](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/03-noc/observations.txt), pausing the monitored Linux endpoint triggered a missing-data alarm. The alarm cleared 44 seconds after it opened. The [five walkthroughs](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/README.md) include the test conditions, commands and limitations.
 
 ## Mzansi Metro Connect · The wrong server said hello
 
@@ -57,3 +57,4 @@ I chose to check membership in the ASP.NET Core API on every workspace request. 
 | --- | --- | --- |
 | [Spaza Tech Management](https://github.com/KayX-ops/Spaza-Tech-Management) | An inventory and sales application for a spaza shop. | React, ASP.NET Core Web API, SQL Server |
 | [Service Delivery Tracker](https://github.com/KayX-ops/service-delivery-tracker) | A prototype that gives residents a reference number to track a reported issue through to resolution. | Python, Django, HTML, CSS |
+

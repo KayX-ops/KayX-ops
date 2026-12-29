@@ -1,0 +1,15 @@
+GitHub Actions job https://github.com/KayX-ops/KayX-ops/actions/runs/52558020597/job/162617546882
+Selected console lines in UTC
+2026-12-29T15:57:45.8440418Z Bonding Mode: IEEE 802.3ad Dynamic link aggregation
+2026-12-29T15:57:45.8440934Z 	Number of ports: 2
+2026-12-29T15:57:45.8862359Z udhcpc: lease of 10.10.20.100 obtained from 10.10.60.10, lease time 3600
+2026-12-29T15:57:46.9474648Z 2 packets transmitted, 2 received, 0% packet loss, time 1040ms
+2026-12-29T15:57:46.9511811Z 1 packets transmitted, 1 received, 0% packet loss, time 0ms
+2026-12-29T15:57:46.9517634Z PASS relay and inter-VLAN routing
+2026-12-29T15:57:50.9584208Z 	Number of ports: 1
+2026-12-29T15:57:50.9922587Z udhcpc: lease of 10.10.20.100 obtained from 10.10.60.10, lease time 3600
+2026-12-29T15:57:52.0664435Z 2 packets transmitted, 2 received, 0% packet loss, time 1063ms
+2026-12-29T15:57:52.0695232Z 1 packets transmitted, 1 received, 0% packet loss, time 0ms
+2026-12-29T15:57:52.0696359Z PASS fresh DHCP exchange after one LACP member failure
+2026-12-29T15:57:58.0760327Z 	Number of ports: 2
+2026-12-29T15:57:58.0761504Z PASS bundle restored

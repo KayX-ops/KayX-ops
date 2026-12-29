@@ -1,0 +1,14 @@
+GitHub Actions job https://github.com/KayX-ops/KayX-ops/actions/runs/52558275899/job/162618451922
+Selected console lines in UTC
+2026-12-29T15:59:11.0262153Z 203.0.113.10 via 192.0.2.2 dev primary src 192.0.2.1 uid 0 
+2026-12-29T15:59:11.0285415Z 10.255.0.2  	  1	Full/PtP  	 3.950	primary    192.0.2.2
+2026-12-29T15:59:11.0408631Z 192.0.2.1 - - [29/Dec/2026 15:59:11] "GET / HTTP/1.1" 200 -
+2026-12-29T15:59:11.0411199Z PASS primary OSPF and translated HTTP
+2026-12-29T15:59:11.0448582Z 203.0.113.10 via 198.51.100.2 dev backup src 198.51.100.1 uid 0 
+2026-12-29T15:59:11.0566418Z 1 packets transmitted, 1 received, 0% packet loss, time 0ms
+2026-12-29T15:59:14.0638086Z curl: (28) Connection timed out after 3002 milliseconds
+2026-12-29T15:59:14.0648850Z PASS router reachable but customer TCP timeout reproduced
+2026-12-29T15:59:14.0885723Z 198.51.100.1 - - [29/Dec/2026 15:59:14] "GET / HTTP/1.1" 200 -
+2026-12-29T15:59:14.0886349Z PASS manual PAT recovery via backup
+2026-12-29T15:59:22.1253698Z 203.0.113.10 via 192.0.2.2 dev primary src 192.0.2.1 uid 0 
+2026-12-29T15:59:22.1408942Z PASS primary restored

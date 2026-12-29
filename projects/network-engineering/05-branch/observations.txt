@@ -1,0 +1,16 @@
+GitHub Actions job https://github.com/KayX-ops/KayX-ops/actions/runs/52557717626/job/162616482537
+Selected console lines in UTC
+2026-12-29T15:55:59.4181619Z 2 packets transmitted, 2 received, 0% packet loss, time 1009ms
+2026-12-29T15:55:59.4210678Z PASS WireGuard handshake and tunnel ping
+2026-12-29T15:56:00.6823204Z PASS staff internal HTTPS and guest public HTTPS
+2026-12-29T15:56:01.8378683Z PASS restricted SSH firewall backup
+2026-12-29T15:56:07.8569371Z PASS guest internal HTTPS and SSH blocked
+2026-12-29T15:56:07.8600143Z 		iifname "wan0" ip saddr 192.0.2.2 udp dport 51820 counter packets 0 bytes 0 accept
+2026-12-29T15:56:07.8600695Z 		iifname "staff0" ip saddr 10.40.10.5 tcp dport 22 counter packets 1 bytes 60 accept
+2026-12-29T15:56:07.8601149Z 		iifname "wg0" ip saddr 10.200.0.2 icmp type echo-request counter packets 0 bytes 0 accept
+2026-12-29T15:56:07.8601505Z 		counter packets 3 bytes 180 drop
+2026-12-29T15:56:07.8603019Z 		iifname "guest0" oifname "wan0" ip saddr 10.40.50.0/24 ip daddr 192.0.2.2 tcp dport 443 counter packets 1 bytes 60 accept
+2026-12-29T15:56:07.8603475Z 		iifname "guest0" counter packets 3 bytes 180 drop
+2026-12-29T15:56:07.8603924Z 		iifname "staff0" oifname "wg0" ip saddr 10.40.10.0/24 ip daddr 10.41.60.10 tcp dport 443 counter packets 1 bytes 60 accept
+2026-12-29T15:56:07.8604351Z 		counter packets 0 bytes 0 drop
+2026-12-29T15:56:07.8786359Z PASS restored firewall and retested staff access

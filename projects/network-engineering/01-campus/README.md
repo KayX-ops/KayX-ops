@@ -7,6 +7,16 @@
 **Specialisations** · Network engineering, network operations and software development  
 **Professional development** · Cisco CCNA preparation in progress
 
+## What happened when a link failed
+
+The [Linux test](switching.sh) started with two active 802.3ad members carrying tagged VLANs 10 and 20. The Finance client received **10.10.20.100 from 10.10.60.10** through the relay. After one member went down the client discarded its address, completed a new DHCP exchange and reached both Sales and the DHCP server. The bundle returned to two members after restoration. [See the lease and member counts](observations.txt).
+
+The client uses a no-op DHCP hook to protect the host. The harness checks the lease, then applies the expected address within the client namespace. The test covers link redundancy. It cannot establish Cisco Rapid PVST+ or HSRP behaviour.
+
+The [separate VRRP test](gateway.sh) moved 10.10.20.1 from the priority-120 router to the priority-100 router and back. At each checkpoint one router owned the address, and two pings to the active router’s service loopback succeeded. [View the three checkpoints](gateway.txt). This measures ownership and reachability at each checkpoint, without timing convergence or testing DHCP during takeover.
+
+## Cisco Packet Tracer exercise
+
 A Finance PC can keep its old address through an outage. That makes a successful ping a weak test of DHCP relay. The useful evidence is a fresh lease while DIST1 is offline.
 
 ### Follow the failure
