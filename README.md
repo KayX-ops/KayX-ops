@@ -2,19 +2,27 @@
 
 **Open to junior network support, NOC and software development roles** · Pretoria, South Africa
 
-I’m Michael. I studied ICT (Applications Development) at Sol Plaatje University and I’m preparing for the Cisco CCNA. I build web apps in C# and React, and I like tracing what happens between a user clicking a button and a server answering.
+I’m Michael, an ICT Applications Development graduate from Sol Plaatje University. I build web apps with C#, React and SQL Server. While preparing for the Cisco CCNA, I’ve been tracing what happens between a user clicking a button and a server answering.
 
-## The wrong server said hello
+| Selected work | What you can see without installing anything |
+| --- | --- |
+| **Network support** · Mzansi Metro Connect | [Four-page case study](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/assets/Mzansi_Metro_Case_Study.pdf) · [OSPF route recovery](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/evidence/ospf-recovery.png) |
+| **IT support** · Packet Tracer labs | [Three troubleshooting exercises](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-support) with fixes and rollback steps |
+| **Software development** · Mzansi CloudOps 365 | [Dashboard screenshot](https://github.com/KayX-ops/MzansiCloudOps365/blob/main/docs/images/overview.png) · [Source code](https://github.com/KayX-ops/MzansiCloudOps365) · [Test results](https://github.com/KayX-ops/MzansiCloudOps365/blob/main/TESTING.md) |
+
+## Mzansi Metro Connect · The wrong server said hello
 
 In [Mzansi Metro Connect](https://github.com/KayX-ops/KayX-ops/tree/main/projects/mzansi-metro-connect), the server welcomed my Cape Town FTP client, then rejected a username I knew existed. The clue was in the last octet. DNS sent me to **.40**, the mail server, which also had FTP enabled. The account lived on **.50**. After correcting the record I downloaded `metro.txt` from Cape Town.
 
 That was one of four cases I documented across a 22-device Packet Tracer network linking Johannesburg, Pretoria and Cape Town.
 
-[Network map](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/assets/topology.png) · [Incident journal](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/docs/incidents.md) · [Test evidence](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/docs/verification.md) · [Case study PDF](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/assets/Mzansi_Metro_Case_Study.pdf)
+[Network map](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/assets/topology.png) · [Incident journal](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/docs/incidents.md) · [Test evidence](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/docs/verification.md)
+
+I’ve shared the network diagrams, configuration excerpts and test evidence. I’ve kept the original Packet Tracer file private.
 
 ## Three network support cases
 
-I wrote three small faults you can reproduce. Each one includes the starting configuration, a repair and a way to undo it.
+I designed three faults you can recreate in Cisco Packet Tracer. Each guide includes a starting configuration, a fix and a way to undo it.
 
 | Case | The question I wanted to answer |
 | --- | --- |
@@ -28,7 +36,7 @@ I wrote three small faults you can reproduce. Each one includes the starting con
 
 ### [Mzansi CloudOps 365](https://github.com/KayX-ops/MzansiCloudOps365)
 
-Three organisations share one database. How do you keep an administrator’s access limited to the right workspaces?
+I built a local Windows app for managing IT assets and investigating simulated incidents. Three organisations share one SQL Server database. How do you keep an administrator’s access limited to the right workspaces?
 
 I chose to check membership in the ASP.NET Core API on every workspace request. When browser sign-ins and API tests gave different results, I compared HTTP responses with SQL Server records to separate authentication failures from errors loading a workspace.
 
