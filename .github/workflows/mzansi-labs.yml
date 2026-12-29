@@ -20,8 +20,20 @@ jobs:
           sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y busybox dnsmasq-base tshark tcpdump nftables dnsutils
           cd projects/network-engineering/04-packets
           sudo bash capture.sh
+          echo "TRACE64=$(base64 -w0 capture-*/wire.pcap)"
       - uses: actions/upload-artifact@v4
         with:
           name: pretoria-wire
           path: projects/network-engineering/04-packets/capture-*/
           retention-days: 14
+  branch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y wireguard-tools nftables openssh-server
+          sudo bash projects/network-engineering/05-branch/branch.sh

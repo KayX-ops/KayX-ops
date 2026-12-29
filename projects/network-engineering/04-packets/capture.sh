@@ -66,3 +66,4 @@ for filter in 'dhcp.option.dhcp == 1' 'dhcp.option.dhcp == 2' 'dhcp.option.dhcp 
   echo "PASS $filter"
 done
 echo "$out"
+if [[ -n ${SUDO_UID:-} ]]; then chown -R "$SUDO_UID:$SUDO_GID" "$out"; fi
