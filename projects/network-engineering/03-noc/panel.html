@@ -1,0 +1,29 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Mzansi • WAN replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#091833;color:#f3f7ff;font:16px Arial,sans-serif;max-width:1100px;padding:5% 4%}header,nav{display:flex;align-items:center;justify-content:space-between;gap:16px}header,b,small,button{font:bold 13px monospace;letter-spacing:1px;color:#ffd051}h1{font-size:clamp(26px,4vw,44px);margin:32px 0 6px;letter-spacing:-1px}p,footer{color:#abc2e5;line-height:1.5}section{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}article,main{padding:20px;background:#11284c;border:1px solid #294673;border-radius:12px}strong{display:block;font-size:30px;margin-top:10px}svg{width:100%;margin:12px 0}input{width:100%;accent-color:#ffd051}button{background:#ffce45;color:#0b1d35;padding:12px 18px;border:none;border-radius:6px;cursor:pointer}li{border-bottom:1px solid #28446a;padding:12px 0;line-height:1.45}ul{list-style:none;padding:0}b{display:inline-block;min-width:130px}footer{font-size:14px}@media(max-width:700px){section{grid-template-columns:repeat(2,1fr)}article{padding:12px}strong{font-size:23px}}
+</style>
+<header>MZANSI / NETWORK OPERATIONS <span>SIMULATED REPLAY</span></header>
+<h1>Pretoria branch uplink</h1><p>Gi0/1 &nbsp; / &nbsp; 10 Mbps &nbsp; / &nbsp; One sample per minute</p>
+<section id="metrics"></section>
+<main><header><span>● PROBE LOSS</span><span style="color:#75caff">● INBOUND LOAD</span></header>
+<svg viewBox="0 0 900 165" role="img" aria-label="Loss and inbound load from zero to 100 percent"></svg>
+<nav><button id="play">REPLAY</button><input aria-label="Replay minute" type="range" min="0" value="10" max="10"><b id="clock"></b></nav></main>
+<h2>Incident timeline</h2><ul></ul><footer>Availability counts responsive samples. MTTR includes only closed outages. All events come from the synthetic link.csv fixture.</footer>
+<script>
+const reports=REPORT_DATA, $=s=>document.querySelector(s), range=$('input');
+let timer;
+function draw(){
+ const i=+range.value,r=reports[i],v=r.samples[i];
+ $('#metrics').innerHTML=[['LINK',r.state],['AVAILABILITY',r.up+'%'],['MEAN RTT',v.ms===null?'—':v.ms+' ms'],['MTTR',r.mttr===null?'—':r.mttr+' s']].map(([a,b])=>'<article><small>'+a+'</small><strong>'+b+'</strong></article>').join('');
+ $('#clock').textContent='T + '+i+' min';
+ $('svg').innerHTML=[0,50,100].map(n=>'<path stroke="#355077" d="M48 '+(145-1.25*n)+'H890"/><text fill="#abc2e5" y="'+(150-1.25*n)+'">'+n+'%</text>').join('')+
+ ['load','loss'].map((key,j)=>'<polyline stroke="'+(j?'#ffce45':'#75caff')+'" stroke-width="4" fill="none" points="'+r.samples.map((s,k)=>s[key]===null?'':(55+k*82)+','+(145-s[key]*1.25)).join(' ')+'"/>').join('');
+ $('ul').replaceChildren();
+ for(const [t,c,m] of [...r.alerts].reverse()){
+ let li=document.createElement('li'),b=document.createElement('b');b.textContent='+'+t+'s / '+c;li.append(b,m);$('ul').append(li)}
+ if(!r.alerts.length)$('ul').textContent='No alerts yet.';
+}
+function stop(){clearInterval(timer);timer=null;$('#play').textContent='REPLAY'}
+range.oninput=()=>{stop();draw()};
+$('#play').onclick=()=>{if(timer)return stop();range.value=0;draw();$('#play').textContent='PAUSE';timer=setInterval(()=>{range.stepUp();draw();if(+range.value===reports.length-1)stop()},900)};draw()
+</script></html>

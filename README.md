@@ -6,9 +6,18 @@ I’m Michael, an ICT Applications Development graduate from Sol Plaatje Univers
 
 | Selected work | What you can see without installing anything |
 | --- | --- |
+| **[Network engineering · 5 labs](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering)** | [NOC replay and local outage test](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc) · [Wireshark investigation](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/04-packets) · [Campus](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/01-campus) · [ISP](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/02-isp) · [Secure branch](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/05-branch) |
 | **Network support** · Mzansi Metro Connect | [Four-page case study](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/assets/Mzansi_Metro_Case_Study.pdf) · [OSPF route recovery](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/evidence/ospf-recovery.png) |
 | **IT support** · Packet Tracer labs | [Three troubleshooting exercises](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-support) with fixes and rollback steps |
 | **Software development** · Mzansi CloudOps 365 | [Dashboard screenshot](https://github.com/KayX-ops/MzansiCloudOps365/blob/main/docs/images/overview.png) · [Source code](https://github.com/KayX-ops/MzansiCloudOps365) · [Test results](https://github.com/KayX-ops/MzansiCloudOps365/blob/main/TESTING.md) |
+
+## How long was the branch offline?
+
+[![Pretoria WAN replay with two simulated outages](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/projects/network-engineering/03-noc/preview.svg)](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc)
+
+The [NOC lab](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc) uses two different tests. A ten-minute simulation shows how a brief outage can disappear from a dashboard once a link comes back up. A separate Python monitor stops and restarts a local HTTP service so you can measure recovery on your own machine.
+
+The [network engineering collection](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering) also includes a synthetic packet trace and three network designs ready for device testing.
 
 ## Mzansi Metro Connect · The wrong server said hello
 

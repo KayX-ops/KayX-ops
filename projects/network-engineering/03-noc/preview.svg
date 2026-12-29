@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="312" viewBox="0 0 900 312"><rect width="900" height="312" rx="16" fill="#091833"/><g font-family="Arial,sans-serif" fill="white">
+<text x="28" y="36" fill="#ffd051" font-size="16" font-weight="bold">PRETORIA   /   Gi0/1     •     SYNTHETIC WAN REPLAY</text>
+<text x="28" y="78" fill="#acc7ea" font-size="13" font-weight="bold">RESPONSIVE SAMPLES</text>
+<text x="28" y="115" fill="white" font-size="31" font-weight="bold">72.7%</text>
+<text x="248" y="78" fill="#acc7ea" font-size="13" font-weight="bold">MEAN RESTORE TIME</text>
+<text x="248" y="115" fill="white" font-size="31" font-weight="bold">90 s</text>
+<text x="468" y="78" fill="#acc7ea" font-size="13" font-weight="bold">PEAK LOAD</text>
+<text x="468" y="115" fill="white" font-size="31" font-weight="bold">88%</text>
+<text x="688" y="78" fill="#acc7ea" font-size="13" font-weight="bold">FINAL STATE</text>
+<text x="688" y="115" fill="white" font-size="31" font-weight="bold">UP</text>
+<path stroke="#294673" d="M30 144H870"/>
+<path stroke="#294673" d="M30 194H870"/>
+<path stroke="#294673" d="M30 244H870"/>
+<polyline fill="none" stroke="#75caff" stroke-width="4" points="114,224.0 198,156.0 282,244.0 366,244.0 450,214.0 534,228.0 618,228.0 702,244.0 786,224.0 870,228.0"/>
+<polyline fill="none" stroke="#ffd051" stroke-width="4" points="30,244.0 114,244.0 198,224.0 282,144.0 366,144.0 450,244.0 534,244.0 618,244.0 702,144.0 786,244.0 870,244.0"/>
+<text x="30" y="286" fill="#ffd051" font-size="16" font-weight="bold">Probe loss</text>
+<text x="153" y="286" fill="#75caff" font-size="16" font-weight="bold">Inbound load</text>
+<text x="666" y="286" fill="#acc7ea" font-size="16" font-weight="bold">00:00 – 10:00  /  min:s</text>
+</g></svg>
