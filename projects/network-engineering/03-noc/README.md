@@ -1,16 +1,29 @@
-# Mzansi Network Operations Centre
+# The link is up. Should the ticket close?
+
+[Network engineering](../) / Network operations · Walkthrough 03
+
+**Walkthrough by Kopano Michael Matthews** · Pretoria, South Africa  
+**Qualification** · Diploma in ICT (Applications Development), NQF 6, Sol Plaatje University  
+**Specialisations** · Network engineering, network operations and software development  
+**Professional development** · Cisco CCNA preparation in progress
+
+At minute nine the dashboard says UP. A shift handover based only on that last reading misses a second outage five minutes after the first began.
+
+### Reconstruct the shift
+
+1. **Minute two.** Eight of ten probes return. The byte counter increases by 66,000,000 in 60 seconds. At 10 Mbps that is 88% inbound utilisation. Check the far end before attributing the next outage to congestion.
+2. **Minutes three to five.** Two consecutive batches fail. Count one outage lasting 120 seconds. Counting both failed batches as separate outages would distort the average.
+3. **Minutes eight to nine.** A second interruption lasts 60 seconds. The [UDP event log](event-log.txt) escalates at +480 s. Mean detected recovery is (120 + 60) / 2 = 90 seconds. Eight of eleven batches had at least one reply, but only 78 of 110 individual probes returned.
+
+**Handover** · Service has returned. Keep the incident open for the repeated flap. Ask transport support for remote interface errors and optical levels at +180 s and +480 s. The replay cannot identify the physical cause.
+
+---
 
 ![Two interruptions on a simulated ten-minute branch circuit](preview.svg)
 
-**[Download the interactive replay](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/projects/network-engineering/03-noc/dashboard.html)** · [Local service measurements](measured.csv) · [Python monitor](watch.py)
+**[Open the standalone dashboard file](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/projects/network-engineering/03-noc/dashboard.html)** · [Local service measurements](measured.csv) · [Python monitor](watch.py)
 
-Save dashboard.html and open it in a browser. Replay the ten minutes or drag the slider to minute two. The counters, log messages and probe batches in [link.csv](link.csv) are simulated. No remote assets or sign-in required.
-
-### Incident PTA-03 · Intermittent connectivity
-
-At +120 s, two probes fail and inbound traffic reaches 88% of 10 Mbps. The next sample shows a link-down event. The first outage lasts 120 seconds, the second 60. The link returns at +540 s. Eight of eleven windows have a reply. That fraction measures sample availability. It is too small a dataset for an SLA claim.
-
-**Shift handover** — Escalate the recurring flap to transport support. Attach both timestamps, ask for peer-interface counters and optical levels, and keep the incident open until service stays stable. High utilisation before the first outage alone cannot establish the cause.
+If GitHub shows HTML source, use [the repository ZIP](https://github.com/KayX-ops/KayX-ops/archive/refs/heads/main.zip), extract it and open projects/network-engineering/03-noc/dashboard.html in a browser. Replay the ten minutes or drag the slider to minute two. The counters, log messages and probe batches in [link.csv](link.csv) are simulated. No remote assets or sign-in required.
 
 ### Reproduce locally
 
@@ -19,10 +32,15 @@ From this folder with Python 3.9 or newer, run the following commands.
 ~~~sh
 python watch.py
 python build.py
+python events.py
 python watch.py --live
 ~~~
 
+The [event relay](events.py) sends five synthetic syslog messages through a pair of local UDP sockets. The [recorded output](event-log.txt) escalates the second down transition within ten minutes. A second missed poll during the same incident does not open another ticket.
+
 The last command starts an HTTP service on loopback, checks once per second and deliberately stops it for two samples. The console raises DOWN and UP events and writes local-results.csv. The [recorded local test](measured.csv) detected failure at 3015 ms and recovery at 5017 ms. This measures local HTTP health, separate from the simulated ICMP loss above.
+
+A [repeat run](repeat.csv) measured 5068 − 3022 = **2046 ms**. Each run deliberately misses two polls. The two measurements differ by 44 ms. The polling interval limits timing precision. Neither test measures a physical circuit.
 
 ### Zabbix and Linux integration plan · pending device validation
 

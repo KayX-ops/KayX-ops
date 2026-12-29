@@ -28,6 +28,8 @@ def analyse(rows, unit="s"):
                 utilisation = round(800 * delta / (speed * dt), 2)
         previous = t, octets
         loss = 100 * (sent - received) / sent
+        if received and not ms:
+            raise ValueError("Successful probes need a response time")
         if not received and start is None:
             start = t
             alerts.append([t, "DOWN", "Open incident and check the upstream link"])
@@ -39,7 +41,7 @@ def analyse(rows, unit="s"):
             alerts.append([t, "LOSS", f"{loss:.0f}% of probes failed"])
         if utilisation is not None and utilisation >= 80:
             alerts.append([t, "LOAD", f"Inbound utilisation {utilisation}%"])
-        samples.append(dict(t=t, loss=loss, ms=float(ms) if ms else None,
+        samples.append(dict(t=t, loss=loss, ms=float(ms) if received else None,
                             load=utilisation, log=log))
     if not samples:
         raise ValueError("No samples")
@@ -96,7 +98,7 @@ def live():
             report = analyse(rows, "ms")
             for t, code, note in report["alerts"]:
                 if t == rows[-1][0]:
-                    print(f"{t} ms | {code} |", note if code != "UP" else "Service restored", flush=True)
+                    print(f"{t} ms | {code} |", "Local HTTP unavailable" if code == "DOWN" else note, flush=True)
             time.sleep(1)
     finally:
         server.shutdown()

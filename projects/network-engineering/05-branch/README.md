@@ -1,4 +1,23 @@
-# Secure Branch Connectivity · Pretoria to Johannesburg
+# Which interface did the administrator arrive on?
+
+[Network engineering](../) / Branch security · Walkthrough 05
+
+**Walkthrough by Kopano Michael Matthews** · Pretoria, South Africa  
+**Qualification** · Diploma in ICT (Applications Development), NQF 6, Sol Plaatje University  
+**Specialisations** · Network engineering, network operations and software development  
+**Professional development** · Cisco CCNA preparation in progress
+
+The planned administrator address is 10.40.10.5. It belongs on staff0. The same source address arriving through guest0 must never grant management access.
+
+### Follow the policy decision
+
+1. **Choose the chain.** An SSH connection to the router itself enters input. A guest trying to reach a staff workstation enters forward. Testing one leaves the other unexamined.
+2. **Check the exception before the deny.** A guest can reach 192.0.2.2 on TCP 443 via wan0. The following guest rule drops other forwarded traffic. The internal server 10.41.60.10 is available to staff through wg0.
+3. **Keep a positive control.** Verify the staff HTTPS request succeeds before interpreting a guest failure. If both fail, check the tunnel, return route and application listener first.
+
+[Eight policy decisions](../decisions.txt) cover new IPv4 TCP flows, including the same admin address on two interfaces. The narrow Python model skips connection tracking and does not load either firewall.
+
+---
 
 **Linux virtual routers, WireGuard and nftables.** Reference configuration pending VM tests. Can a guest reach the public portal without gaining access to the internal one?
 
@@ -31,7 +50,7 @@ Endpoint = <peer WAN endpoint>
 AllowedIPs = <peer prefixes from table>
 ~~~
 
-1. On Johannesburg allow peer UDP 51820, stateful replies, guest HTTPS to the WAN test portal and staff HTTPS from wg0 to 10.41.60.10. Add a return route for 10.40.50.0/24 via 192.0.2.1 on wan0. Host the simulated public portal on 192.0.2.2 and the internal portal on 10.41.60.10. Use the local .1 gateways for clients and server.
+1. Check the [Johannesburg rules](johannesburg.nft) with **nft -c -f johannesburg.nft** and apply from its isolated console with **nft -f johannesburg.nft**. On Johannesburg allow peer UDP 51820, stateful replies, guest HTTPS to the WAN test portal and staff HTTPS from wg0 to 10.41.60.10. Add a return route for 10.40.50.0/24 via 192.0.2.1 on wan0. Host the simulated public portal on 192.0.2.2 and the internal portal on 10.41.60.10. Use the local .1 gateways for clients and server.
 2. Run wg-quick up wg0 on each. On Pretoria, provision key-only SSH for a lab operator, disable root login and verify from 10.40.10.5. Keep console access open.
 3. Back up the baseline with nft list ruleset > before.nft and store a protected offline copy of local configs. On a clean Pretoria VM, check nft -c -f policy.nft before applying nft -f policy.nft. Confirm wg show reports a handshake after traffic.
 4. Run the matrix below. Compare nft list table inet branch_lab counters before and after each new connection. A service must work from its authorised source before a failed test demonstrates isolation.
@@ -42,6 +61,6 @@ AllowedIPs = <peer prefixes from table>
 | Staff 10.40.10.6 | 10.40.10.1 TCP 22 | Drop |
 | Staff 10.40.10.6 | 10.41.60.10 TCP 443 | Allow over wg0 |
 | Guest 10.40.50.8 | 192.0.2.2 TCP 443 | Allow via WAN |
-| Guest 10.40.50.8 | Staff SSH or internal HTTPS | Drop |
+| Guest 10.40.50.8 | Router SSH, staff SSH or internal HTTPS | Drop |
 
-Rollback from console with nft delete table inet branch_lab if the table was new. Compare the remaining ruleset against before.nft and restore snapshots. Publish only redacted counters and the test matrix.
+Rollback from console with nft delete table inet branch_lab if the table was new. Remove the corresponding new Johannesburg table with **nft delete table inet jhb_lab** from that console. Compare the remaining ruleset against before.nft and restore snapshots. Publish only redacted counters and the test matrix.

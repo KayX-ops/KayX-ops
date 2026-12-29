@@ -1,0 +1,19 @@
+table inet jhb_lab {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    iifname "lo" accept
+    ct state invalid drop
+    ct state established,related accept
+    iifname "wan0" ip saddr 192.0.2.1 udp dport 51820 counter accept
+    iifname "wan0" ip saddr 10.40.50.0/24 ip daddr 192.0.2.2 tcp dport 443 counter accept
+    iifname "wg0" ip saddr 10.200.0.1 icmp type echo-request counter accept
+    counter drop
+  }
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    ct state invalid drop
+    ct state established,related accept
+    iifname "wg0" oifname "lan0" ip saddr 10.40.10.0/24 ip daddr 10.41.60.10 tcp dport 443 counter accept
+    counter drop
+  }
+}

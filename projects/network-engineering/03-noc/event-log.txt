@@ -1,0 +1,6 @@
++120s  Queue threshold exceeded
++180s  Gi0/1 line protocol down
++300s  Gi0/1 line protocol up
++480s  Gi0/1 line protocol down
+ESCALATE  Two down transitions in ten minutes. Request peer counters.
++540s  Gi0/1 line protocol up

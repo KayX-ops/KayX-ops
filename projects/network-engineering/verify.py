@@ -20,6 +20,10 @@ with (root/'03-noc/measured.csv').open() as f:
     runs = list(csv.DictReader(f))
 assert [i for i,row in enumerate(runs) if row['received']=='0'] == [3,4]
 assert int(runs[5]['elapsed_ms'])-int(runs[3]['elapsed_ms']) == 2002
+with (root/'03-noc/repeat.csv').open() as f:
+    repeat = list(csv.DictReader(f))
+assert [row['received'] for row in repeat] == [row['received'] for row in runs]
+assert int(repeat[5]['elapsed_ms']) - int(repeat[3]['elapsed_ms']) == 2046
 print("NOC replay, counter reset and recorded interruption OK")
 
 
@@ -69,3 +73,28 @@ rules=(root/'05-branch/policy.nft').read_text()
 assert rules.count('policy drop;')==2
 assert rules.index('192.0.2.2 tcp dport 443')<rules.index('"guest0" counter drop')
 print("Campus, ISP and branch configuration text checks OK")
+
+# Prove the published fixtures still match current code.
+import subprocess
+import json
+import tempfile
+import shutil
+
+def run(path):
+    return subprocess.check_output([sys.executable, str(root/path)], text=True)
+
+assert run('scenarios.py') == (root/'decisions.txt').read_text()
+assert run('03-noc/events.py') == (root/'03-noc/event-log.txt').read_text()
+assert json.loads(run('04-packets/dns_trial.py')) == json.loads((root/'04-packets/dns-results.json').read_text())
+with tempfile.TemporaryDirectory() as tmp:
+    for folder, script, target in [('04-packets','generate.py','pretoria.pcap'),
+                                    ('03-noc','build.py','dashboard.html')]:
+        copy = Path(tmp)/folder
+        shutil.copytree(root/folder, copy)
+        (copy/target).unlink()
+        subprocess.run([sys.executable, str(copy/script)], check=True)
+        if target.endswith('.html'):
+            assert (copy/target).read_text(encoding='utf8') == (root/folder/target).read_text(encoding='utf8')
+        else:
+            assert (copy/target).read_bytes() == (root/folder/target).read_bytes()
+print('16 model cases, UDP event replay, DNS records, PCAP and dashboard rebuilds OK')

@@ -1,4 +1,23 @@
-# Mzansi ISP Operations · The route came back. Did the customer?
+# The router can ping. Why is the customer still offline?
+
+[Network engineering](../) / ISP operations · Walkthrough 02
+
+**Walkthrough by Kopano Michael Matthews** · Pretoria, South Africa  
+**Qualification** · Diploma in ICT (Applications Development), NQF 6, Sol Plaatje University  
+**Specialisations** · Network engineering, network operations and software development  
+**Professional development** · Cisco CCNA preparation in progress
+
+After a primary failure, test from the customer PC as well as the edge router. A router-originated ping can use the backup interface address and never exercise the client’s translation rule.
+
+### Follow one request to 203.0.113.10
+
+1. **Read the prefix first.** The OSPF route and backup static route both cover the same /24. OSPF wins at distance 110. After withdrawal, the static route at 200 still covers the destination more specifically than the default.
+2. **Compare the two interfaces.** The next hop is now 198.51.100.2 on Gi0/2. The PAT rule still names Gi0/1. Check a new session’s translated source and the provider’s return path.
+3. **Verify the customer outcome.** After the manual switch, confirm the translated address is 198.51.100.1, then test HTTP by IP and name. If only the name fails, inspect the resolver before touching OSPF again.
+
+[Four route decisions](../decisions.txt) include an unmatched destination that uses the default. The model checks the configured PAT address interface against the selected exit. Actual translation and continuity require a router trial.
+
+---
 
 **Packet Tracer design and MikroTik CHR extension.** Device validation pending. This exercise deliberately requires a manual PAT cutover.
 
@@ -15,9 +34,9 @@ On two simulated Cisco 2911s, connect matching Gi0/1 ports and matching Gi0/2 po
 | Stage | Evidence to collect | Expected observation |
 |---|---|---|
 | Normal | show ip ospf neighbor, show ip route, show ip nat translations after browsing | FULL adjacency, OSPF /24, translated client on 192.0.2.1 |
-| Shut edge Gi0/1 | Compare router ping to a fresh PC request | Static /24 via .2 on the backup, but the original translation rule targets the failed interface |
+| Shut edge Gi0/1 | Compare router ping to a fresh PC request | Static /24 via 198.51.100.2 on the backup, but the original translation rule targets the failed interface |
 | Change PAT | Check the new source at ISP and reload portal.test | New sessions should use 198.51.100.1 |
-| Break DNS | Temporarily change the PC resolver to 203.0.113.99 | HTTP by address should still work. Test a fresh lookup, then restore .10 |
+| Break DNS | Temporarily change the PC resolver to 203.0.113.99 | HTTP by address should still work. Use nslookup portal.test against the failed resolver to avoid a browser cache hit, then restore .10 |
 
 OSPF distance 110 beats the floating route at 200 for the same /24. The default is less specific. Do not advertise the private LAN to the provider. For the simulated cutover, stop client traffic and use these commands from privileged EXEC in the disposable lab only. Clearing translations interrupts existing sessions.
 

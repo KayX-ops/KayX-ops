@@ -2,7 +2,9 @@
 
 **Open to junior network support, NOC and software development roles** · Pretoria, South Africa
 
-I’m Michael, an ICT Applications Development graduate from Sol Plaatje University. I build web apps with C#, React and SQL Server. While preparing for the Cisco CCNA, I’ve been tracing what happens between a user clicking a button and a server answering.
+I’m Michael, based in Pretoria. I completed a **Diploma in ICT (Applications Development), NQF 6** at Sol Plaatje University. My focus is network engineering, network operations and software development. I’m studying for the Cisco CCNA.
+
+My [five network walkthroughs](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering) are credited to **Kopano Michael Matthews**. Start with the [Cape Town FTP transfer](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/evidence/ftp-download.webp) and the [DNS test that recreates the wrong answer](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/04-packets).
 
 | Selected work | What you can see without installing anything |
 | --- | --- |
@@ -15,9 +17,9 @@ I’m Michael, an ICT Applications Development graduate from Sol Plaatje Univers
 
 [![Pretoria WAN replay with two simulated outages](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/projects/network-engineering/03-noc/preview.svg)](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc)
 
-The [NOC lab](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc) uses two different tests. A ten-minute simulation shows how a brief outage can disappear from a dashboard once a link comes back up. A separate Python monitor stops and restarts a local HTTP service so you can measure recovery on your own machine.
+The [simulated branch timeline](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc) ends with the link up. Scroll back to minutes three and eight and you’ll see why the incident still needs attention. The second failure triggers an escalation.
 
-The [network engineering collection](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering) also includes a synthetic packet trace and three network designs ready for device testing.
+I keep the [local HTTP measurements](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/03-noc/repeat.csv) separate from that replay. The monitor deliberately takes a temporary service offline for two polls. You can run it without a router or a cloud account.
 
 ## Mzansi Metro Connect · The wrong server said hello
 

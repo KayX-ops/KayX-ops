@@ -1,0 +1,16 @@
+Campus | baseline | Po1 members 2 | preferred gateway dist1
+Campus | one bundle member lost | Po1 members 1 | preferred gateway dist1
+Campus | DIST1 powered off | Po1 members 0 | preferred gateway dist2
+Campus | preemption | Po1 members 2 | preferred gateway dist1
+ISP | normal | 203.0.113.0/24 AD 110 via 192.0.2.2 | PAT interface matches: True
+ISP | failure | 203.0.113.0/24 AD 200 via 198.51.100.2 | PAT interface matches: False
+ISP | after PAT change | 203.0.113.0/24 AD 200 via 198.51.100.2 | PAT interface matches: True
+ISP | default lookup | 0.0.0.0/0 AD 210 via 198.51.100.2 | PAT interface matches: False
+Branch | staff0 10.40.10.5 -> 10.40.10.1:22 | accept
+Branch | staff0 10.40.10.6 -> 10.40.10.1:22 | drop
+Branch | staff0 10.40.10.6 -> 10.41.60.10:443 | accept
+Branch | guest0 10.40.50.8 -> 192.0.2.2:443 | accept
+Branch | guest0 10.40.50.8 -> 10.40.10.1:22 | drop
+Branch | guest0 10.40.50.8 -> 10.41.60.10:443 | drop
+Branch | guest0 10.40.50.8 -> 10.40.10.6:22 | drop
+Branch | guest0 10.40.10.5 -> 10.40.10.1:22 | drop

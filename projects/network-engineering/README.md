@@ -1,29 +1,38 @@
-# Mzansi Network Engineering
+# Mzansi network engineering walkthroughs
 
-Five independent lab projects covering a branch connection from the access switch to the application. Start with the **[NOC replay](03-noc/)** to follow a ten-minute incident or inspect the [recorded loopback measurements](03-noc/measured.csv).
+**Walkthrough by Kopano Michael Matthews** · Pretoria, South Africa  
+**Qualification** · Diploma in ICT (Applications Development), NQF 6, Sol Plaatje University  
+**Specialisations** · Network engineering, network operations and software development  
+**Professional development** · Cisco CCNA preparation in progress
 
-[![Pretoria link replay, synthetic data](03-noc/preview.svg)](03-noc/)
+### Start with a wrong turn in Cape Town
 
-| Lab | Operational question | Available evidence |
+An FTP banner appeared, but the server rejected a known account. DNS had sent the client to the mail server. Both machines ran FTP. The [incident notes](../mzansi-metro-connect/docs/incidents.md) explain how that happened. The [transfer screenshot](../mzansi-metro-connect/evidence/ftp-download.webp) shows the final 341-byte download from the intended server.
+
+[![Synthetic Pretoria outage timeline](03-noc/preview.svg)](03-noc/)
+
+### Five investigations
+
+| Walkthrough | What you can inspect now | What still needs a lab |
 |---|---|---|
-| [03 · Network Operations Centre](03-noc/) | How long did the outage last? | Interactive offline replay, Python health monitor and measured local HTTP interruption. Zabbix integration planned. |
-| [04 · Packet investigation](04-packets/) | Why does a lookup fail when the gateway responds? | Generated PCAP, filters and frame-by-frame analysis. |
-| [01 · Enterprise Campus](01-campus/) | Can Finance renew a lease during a gateway failure? | Three IOS configurations and a failover test plan. |
-| [02 · ISP Operations](02-isp/) | Why can the router reach the server while a customer cannot? | OSPF, floating routes, manual PAT recovery and a separate CHR PPPoE lab. |
-| [05 · Secure Branch](05-branch/) | Can guests reach only the intended portal? | WireGuard peer plan, nftables policy and access tests. |
+| [03 · Should the ticket close?](03-noc/) | Two local HTTP runs, UDP event replay and interactive sample history | Zabbix, SNMP polling and a real device feed |
+| [04 · Which server replied?](04-packets/) | Four loopback DNS exchanges and 19 synthetic frames | Original wire capture and Wireshark review |
+| [01 · Did the backup relay work?](01-campus/) | Three IOS configurations and gateway selection cases | Packet Tracer lease and failover evidence |
+| [02 · Why is the customer offline?](02-isp/) | Route decisions and a manual translation change | IOS traffic tests and CHR session |
+| [05 · Which interface did the admin use?](05-branch/) | Two firewall policies and eight Pretoria decisions | Tunnel handshake and live counters |
 
-### Run the collection
+### Reproduce the evidence
 
-Download [the repository ZIP](https://github.com/KayX-ops/KayX-ops/archive/refs/heads/main.zip) and extract it. Open projects/network-engineering/03-noc/dashboard.html in a browser. From projects/network-engineering, use Python 3.9+ for the following commands. On Windows, py can replace python.
+Download [the repository ZIP](https://github.com/KayX-ops/KayX-ops/archive/refs/heads/main.zip) and extract it. Open projects/network-engineering/03-noc/dashboard.html in a browser for the synthetic replay. In projects/network-engineering, run these commands with Python 3.9 or newer. On Windows, py can replace python.
 
 ~~~sh
 python verify.py
+python scenarios.py
 python 03-noc/watch.py --live
-python 04-packets/generate.py
+python 03-noc/events.py
+python 04-packets/dns_trial.py
 ~~~
 
-The offline checks cover data, packet structure and configuration consistency. Cisco, RouterOS, Zabbix and Linux firewall deployments still require platform validation. These are lab exercises. No production network or customer data is included.
+[Verification](verify.py) compares generated files and [model decisions](decisions.txt) with saved results. It uses temporary files and local UDP sockets. The [models](scenarios.py) represent selected decisions in these configurations. They cannot predict convergence times or replace platform tests.
 
-### Evidence record for each device run
-
-Record the date, platform version, topology and baseline. Change one variable, capture the symptom and a working control, then record the fix, rollback and retest. Label expected and observed results separately. Remove credentials, keys and identifiers before sharing.
+For each device run, preserve the baseline, the single change, a working control and a timed retest after rollback. Keep credentials and private keys out of screenshots and exports.

@@ -1,4 +1,23 @@
-# Packet investigation · A working gateway and a failed lookup
+# A DNS reply arrived. Where did it send the client?
+
+[Network engineering](../) / Packet analysis · Walkthrough 04
+
+**Walkthrough by Kopano Michael Matthews** · Pretoria, South Africa  
+**Qualification** · Diploma in ICT (Applications Development), NQF 6, Sol Plaatje University  
+**Specialisations** · Network engineering, network operations and software development  
+**Professional development** · Cisco CCNA preparation in progress
+
+The [Cape Town FTP incident](../../mzansi-metro-connect/docs/incidents.md) and this exercise show two different DNS failures. One returned a reachable but unintended host. The other returned an explicit negative response.
+
+### Read the evidence in order
+
+1. **Start at frame 13.** The resolver returns NXDOMAIN. Compare the exact spelling of payrl.test with the name supplied by the application owner. A timeout would leave a different trail.
+2. **Move back to frame 6.** The gateway answered ARP. That establishes local reachability at that instant. It cannot prove the payroll service was available.
+3. **Separate the TCP stream.** Frames 14–19 go to the gateway on port 8080. The repeated eight bytes deserve investigation, but that stream does not establish why the earlier name failed.
+
+[Run the companion DNS trial](dns_trial.py) to see how a successful DNS response can also send the client to the wrong server.
+
+---
 
 **[Download pretoria.pcap](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/projects/network-engineering/04-packets/pretoria.pcap)** and open it with Wireshark. This is a 19-frame synthetic Ethernet trace with illustrative timing. [The generator](generate.py) uses Python's standard library and sends nothing.
 
@@ -21,5 +40,20 @@ A user reports that payroll is unavailable. First decide whether the client acqu
 4. Frames 14–16 complete SYN, SYN-ACK and ACK. Frames 17–18 repeat the same eight bytes at absolute sequence 101. Frame 19 acknowledges 109. A delayed or lost ACK could also account for the repeat. This separate TCP session cannot establish payroll availability.
 
 </details>
+
+### Why a successful DNS answer can still fail
+
+In [Metro Connect](../../mzansi-metro-connect/docs/incidents.md), the Cape Town client reached the mail server on .40. A later lookup included both .40 and .50. For this single-server test, the acceptance condition is exactly one answer ending in .50.
+
+Run **python dns_trial.py** in this folder. The [test client and responder](dns_trial.py) exchange four DNS requests on an ephemeral loopback UDP port. Compare the [recorded response bytes](dns-results.json) with the [original successful FTP transfer](../../mzansi-metro-connect/evidence/ftp-download.webp).
+
+| Answer | DNS result | Decision for this service |
+|---|---|---|
+| .40 | NOERROR | Reject the wrong host |
+| .40 and .50 | NOERROR | Reject the stale record |
+| .50 only | NOERROR | Accept the intended destination |
+| Unknown name | NXDOMAIN | Reject the negative control |
+
+These are application payloads from a controlled local test. The PCAP above is generated separately. The responder is a minimal fixture for these exact requests.
 
 For a real comparison, capture only your own isolated lab adapter, run a lookup for a test name and ping your gateway. Stop the capture and compare the response code and sequence numbers. Keep raw personal traffic out of the repository.
