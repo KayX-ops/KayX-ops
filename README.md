@@ -1,10 +1,18 @@
-[![Michael Kopano Matthews | 12 projects and cases, 6 CI jobs passed and 3 connected cities. Open the interactive engineering portfolio.](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/profile/engineering.svg)](https://kayx-ops.github.io/)
+[![Michael Kopano Matthews | 13 projects and cases, 7 CI jobs passed and 3 connected cities. Open the interactive engineering portfolio.](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/profile/engineering.svg)](https://kayx-ops.github.io/)
 
 **[Explore the interactive portfolio](https://kayx-ops.github.io/)** · [Technical skills](https://kayx-ops.github.io/#skills) · [Projects and investigations](https://kayx-ops.github.io/#projects) · [LinkedIn](https://www.linkedin.com/in/kopano-michael-5a77912a9/)
 
 **Open to junior network support, NOC and software development roles** · Pretoria, South Africa
 
 I’m Michael, based in Pretoria. I completed a **Diploma in ICT (Applications Development), NQF 6** at Sol Plaatje University. My focus is network engineering, network operations and software development. I’m studying for the Cisco CCNA.
+
+## Flagship · [Pretoria Branch Recovery](https://kayx-ops.github.io/#flagship)
+
+**The router could ping. The till couldn’t reach the ordering service.** In a Linux branch lab, four faults triggered automatic WAN failover. When both paths failed, the controller logged an escalation and kept the route stable. The HTTP test took **3.869 seconds** from fault injection to verified recovery.
+
+[Replay all five incidents](https://kayx-ops.github.io/#flagship) · [Inspect the controller and logs](https://github.com/KayX-ops/KayX-ops/tree/main/projects/branch-recovery) · [Check the measured results](https://github.com/KayX-ops/KayX-ops/actions/runs/52651812378)
+
+## More network labs
 
 [Read the two-page network lab report](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/Mzansi_Network_Lab_Results.pdf) · [Inspect the 30-frame capture](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/04-packets/frames.txt) · [See the six passing Linux checks](https://github.com/KayX-ops/KayX-ops/actions/runs/52558487038)
 
