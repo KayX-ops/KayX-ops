@@ -31,6 +31,11 @@ class Tests(unittest.TestCase):
         self.assertEqual(moves,['backup','primary'])
         self.assertIn('rollback',events)
         self.assertEqual(c.active,'primary')
+    def test_failed_verification_backoff(self):
+        outage = sample(None,None)
+        moves, events, c = self.run_trace(*([outage]*11))
+        self.assertEqual(moves,['backup','primary'])
+        self.assertIn('escalate',events)
     def test_failback(self):
         moves,events,c=self.run_trace(*([sample(None,None)]*2+[sample('backup',None)]+[sample('backup')]*5+[sample()]))
         self.assertEqual(moves,['backup','primary'])

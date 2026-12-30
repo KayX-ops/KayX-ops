@@ -55,7 +55,8 @@ table ip branch {
  }
  chain post {
   type nat hook postrouting priority srcnat; policy accept;
-  oifname { "primary", "backup" } ip saddr 10.20.0.0/24 counter masquerade
+  oifname "primary" ip saddr 10.20.0.0/24 counter masquerade
+  oifname "backup" ip saddr 10.20.0.0/24 counter masquerade
  }
 }
 NFT
