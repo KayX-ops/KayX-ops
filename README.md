@@ -1,10 +1,20 @@
 [![Michael Kopano Matthews | 13 projects and cases, 7 CI jobs passed and 3 connected cities. Open the interactive engineering portfolio.](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/profile/engineering.svg)](https://kayx-ops.github.io/)
 
-**[Explore the interactive portfolio](https://kayx-ops.github.io/)** · [Technical skills](https://kayx-ops.github.io/#skills) · [Projects and investigations](https://kayx-ops.github.io/#projects) · [LinkedIn](https://www.linkedin.com/in/kopano-michael-5a77912a9/)
+**[Interactive portfolio](https://kayx-ops.github.io/)** · **[Download CV (PDF)](https://github.com/KayX-ops/KayX-ops/raw/refs/heads/main/profile/Michael-Matthews-CV.pdf)** · [LinkedIn](https://www.linkedin.com/in/kopano-michael-5a77912a9/) · [Technical skills](https://kayx-ops.github.io/#skills)
 
-**Open to junior network support, NOC and software development roles** · Pretoria, South Africa
+**Open to graduate and junior roles in software development, IT support and network operations** · Pretoria, South Africa
 
-I’m Michael, based in Pretoria. I completed a **Diploma in ICT (Applications Development), NQF 6** at Sol Plaatje University. My focus is network engineering, network operations and software development. I’m studying for the Cisco CCNA.
+I build web applications and investigate what happens between a user’s device and the server. I completed my **Diploma in ICT (Applications Development), NQF 6** at Sol Plaatje University in 2026 and I’m preparing for the Cisco CCNA.
+
+## Featured projects
+
+| Project | Problem and result | Evidence |
+| --- | --- | --- |
+| **[Mzansi CloudOps 365](https://github.com/KayX-ops/MzansiCloudOps365)** · C#, React, SQL Server | Three organisations share a database. I tested administrator access in each workspace and checked how the API enforces membership. | [Architecture](https://github.com/KayX-ops/MzansiCloudOps365/blob/main/ARCHITECTURE.md) · [Tests](https://github.com/KayX-ops/MzansiCloudOps365/blob/main/TESTING.md) |
+| **[Mzansi Metro Connect](https://github.com/KayX-ops/KayX-ops/tree/main/projects/mzansi-metro-connect)** · Cisco Packet Tracer | A Cape Town user reached the wrong FTP server. I corrected the DNS record and verified a file download across the simulated network. | [Topology](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/assets/topology.png) · [Incident journal](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/docs/incidents.md) |
+| **[Mzansi Network Operations Centre](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc)** · Linux, Zabbix, SNMP | I paused an endpoint to test missing-data detection. The alert stayed open for 44 seconds, excluding the time before detection. | [Measurements](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/03-noc/observations.txt) · [Run the lab](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/RUN.md) |
+
+[![Mzansi lab verification](https://github.com/KayX-ops/KayX-ops/actions/workflows/mzansi-labs.yml/badge.svg)](https://github.com/KayX-ops/KayX-ops/actions/workflows/mzansi-labs.yml) [![Pretoria branch recovery](https://github.com/KayX-ops/KayX-ops/actions/workflows/branch-recovery.yml/badge.svg)](https://github.com/KayX-ops/KayX-ops/actions/workflows/branch-recovery.yml)
 
 ## Flagship · [Pretoria Branch Recovery](https://kayx-ops.github.io/#flagship)
 
@@ -12,7 +22,7 @@ I’m Michael, based in Pretoria. I completed a **Diploma in ICT (Applications D
 
 [Replay all five incidents](https://kayx-ops.github.io/#flagship) · [Inspect the controller and logs](https://github.com/KayX-ops/KayX-ops/tree/main/projects/branch-recovery) · [Check the measured results](https://github.com/KayX-ops/KayX-ops/actions/runs/52651812378)
 
-## More network labs
+## Network labs and software demos
 
 [Read the two-page network lab report](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/Mzansi_Network_Lab_Results.pdf) · [Inspect the 30-frame capture](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/04-packets/frames.txt) · [See the six passing Linux checks](https://github.com/KayX-ops/KayX-ops/actions/runs/52558487038)
 
@@ -23,7 +33,7 @@ I’m Michael, based in Pretoria. I completed a **Diploma in ICT (Applications D
 | **IT support** · Packet Tracer labs | [Three troubleshooting exercises](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-support) with fixes and rollback steps |
 | **Software development** · Mzansi CloudOps 365 | [Dashboard screenshot](https://github.com/KayX-ops/MzansiCloudOps365/blob/main/docs/images/overview.png) · [Source code](https://github.com/KayX-ops/MzansiCloudOps365) · [Test results](https://github.com/KayX-ops/MzansiCloudOps365/blob/main/TESTING.md) |
 
-## The router could ping. The customer still couldn’t connect.
+## ISP lab · Why the backup route needed a PAT change
 
 The backup route was working, but the translation rule still pointed to the failed interface. The customer’s request timed out after 3,002 ms. After a manual PAT change, the provider saw [HTTP 200 from the backup address](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/02-isp/observations.txt).
 
