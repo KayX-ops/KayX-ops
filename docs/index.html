@@ -159,8 +159,11 @@ section+section,footer{border-top:1px solid var(--edge)}.section{padding:50px 0}
 @media(max-width:780px){.map{margin-bottom:44px}#pathway ol{grid-template-columns:repeat(2,1fr);row-gap:27px}.journey{bottom:-12%}}
 @media(max-width:520px){#pathway ol{grid-template-columns:1fr}#pathway li{padding:0 0 22px 20px;border-left:1px solid #49688b;border-top:0}#pathway li:before{top:5px;left:-5px}#pathway ol{gap:0}.simDiagram,.simInspect{padding:12px}#branch-demo button{font-size:13px;padding:9px 8px}.legs{padding:0 1%;gap:8px}.wire{flex:1}.intro .cli{font-size:11px}.journey{bottom:-14%;font-size:12px}.labControls{gap:8px}.simGrid{margin:16px 0;gap:12px}.simFeedback{gap:5px}}
 @media(prefers-reduced-motion:reduce){.work .miniPath{transition:none}}
+#network-sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,#000,#0009 26%,#0009 74%,#000)}
+@media(max-width:760px){#network-sky{opacity:.72}}
+@media print{#network-sky{display:none}}
 </style></head>
-<body id="overview"><div class="sky"></div>
+<body id="overview"><div class="sky"></div><canvas id="network-sky" aria-hidden="true"></canvas>
 <header><nav><a class="brand" href="#overview" aria-label="Michael Matthews home"><svg viewBox="0 0 62 36" fill="none" stroke="#ffce50" stroke-width="5"><path d="M3 33V5L16 20 29 5V33M39 3V33M58 3 41 18 59 33"/></svg><span>KAYX-OPS</span></a><div><a href="#flagship">▶ Demo</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#about">About</a></div><a class="gh" href="https://github.com/KayX-ops"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 5-7 7 7 7m8-14 7 7-7 7M14 2l-4 20"/></svg>GitHub</a></nav></header>
 <main><section class="hero">
 <div class="intro"><div class="eyebrow"><svg width="16" height="19" viewBox="0 0 16 20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M8 19Q-5 5 8 1Q21 5 8 19Z"/><circle cx="8" cy="7" r="2.4"/></svg>Pretoria, South Africa</div>
@@ -363,6 +366,109 @@ function draw(){
  })
 }
 new ResizeObserver(resize).observe(canvas);document.fonts.ready.then(resize);resize();
+
+// Ambient links sit behind the page and share the globe's motion control.
+(() => {
+  const layer = document.getElementById('network-sky');
+  const pen = layer.getContext('2d');
+  if (!pen) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(max-width: 760px), (pointer: coarse)');
+  let nodes, links, w, h, small, px = -500, py = -500;
+  let clock = 0, lastDraw = 0, frameId;
+  const blue = '#66bcff', gold = '#ffce50';
+  function layout() {
+    small = compact.matches;
+    w = layer.clientWidth;
+    h = layer.clientHeight;
+    const scale = small ? 1 : Math.min(devicePixelRatio || 1, 1.5);
+    layer.width = Math.round(w*scale);
+    layer.height = Math.round(h*scale);
+    pen.setTransform(scale,0,0,scale,0,0);
+    nodes = [];
+    links = [];
+    let seed = 243;
+    const random = () => (seed = seed*16807 % 2147483647)/2147483647;
+    const step = Math.max(small ? 155 : 139, Math.sqrt(w*h/120));
+    const cols = Math.ceil(w/step)+1, rows = Math.ceil(h/step)+1;
+    for (let row=0; row<rows; row++) {
+      for (let col=0; col<cols; col++) {
+        const x = (col+.08+random()*.7)*step;
+        const y = (row-.2+random()*.7)*step;
+        const b = {x,y,r:1+random()*1.4,lit:0};
+        const near = nodes.map(a=>({a,d:Math.hypot(x-a.x,y-a.y)}))
+          .filter(p=>p.d<step*1.52).sort((u,v)=>u.d-v.d);
+        for(const {a} of near.slice(0,2)) {
+          links.push({a,b,phase:random(),speed: .085+random()*.065});
+        }
+        nodes.push(b);
+      }
+    }
+    restart();
+  }
+  function light(x,y,r,color,alpha) {
+    pen.globalAlpha = alpha;
+    pen.fillStyle = color;
+    pen.beginPath();
+    pen.arc(x,y,r,0,Math.PI*2);
+    pen.fill();
+  }
+  function paint() {
+    pen.clearRect(0,0,w,h);
+    for (const n of nodes) {
+      const focus = small || reduced.matches ? 0 : Math.max(0,1-Math.hypot(n.x-px,n.y-py)/170);
+      n.lit += (focus-n.lit)*.23;
+    }
+    pen.lineWidth = .85;
+    pen.strokeStyle = blue;
+    links.forEach(({a,b,phase,speed},i)=>{
+      pen.globalAlpha = .09+.14*Math.max(a.lit,b.lit);
+      pen.beginPath();
+      pen.moveTo(a.x,a.y);
+      pen.lineTo(b.x,b.y);
+      pen.stroke();
+      if (i%(small ? 7 : 5)) return;
+      const t = (clock*speed+phase)%1;
+      if (t>.64) return;
+      const f = t/.64, x = a.x+(b.x-a.x)*f, y = a.y+(b.y-a.y)*f;
+      const color = i%3 ? blue : gold, pulse = Math.sin(f*Math.PI);
+      light(x,y,5,color,.055*pulse);
+      light(x,y,1.55,color,.46*pulse);
+    });
+    for (const {x,y,r,lit} of nodes) {
+      const strength = .15+.045*Math.sin(clock*1.2+x)+.34*lit;
+      light(x,y,r*5,blue,strength*.12);
+      light(x,y,r*2.5,blue,strength*.28);
+      light(x,y,r+lit,blue,strength);
+    }
+  }
+  function tick(now) {
+    if (now-lastDraw >= (small ? 100 : 50)) {
+      clock += Math.min(150,now-lastDraw)/1000;
+      lastDraw = now;
+      paint();
+    }
+    frameId = requestAnimationFrame(tick);
+  }
+  function restart() {
+    cancelAnimationFrame(frameId);
+    if (document.hidden) return;
+    paint();
+    lastDraw = performance.now();
+    if (!reduced.matches && !paused) frameId = requestAnimationFrame(tick);
+  }
+  window.addEventListener('pointermove', e=>{
+    if (!small && e.pointerType==='mouse') {px=e.clientX; py=e.clientY;}
+  }, {passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>{px=py=-500;});
+  document.getElementById('pause').addEventListener('click',restart);
+  document.addEventListener('visibilitychange',restart);
+  reduced.addEventListener('change',restart);
+  compact.addEventListener('change',layout);
+  new ResizeObserver(layout).observe(layer);
+  layout();
+})();
+
 function loop(t){
  const u=Math.min(1,(t-start)/2100);
  if(!reduce&&frame<2){nums.forEach((b,i)=>b.textContent=Math.round(vals[i]*(1-(1-Math.max(0,u))**3)));if(u>=1)frame=2}
