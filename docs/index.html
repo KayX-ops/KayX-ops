@@ -162,6 +162,28 @@ section+section,footer{border-top:1px solid var(--edge)}.section{padding:50px 0}
 #network-sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,#000,#0009 26%,#0009 74%,#000)}
 @media(max-width:760px){#network-sky{opacity:.72}}
 @media print{#network-sky{display:none}}
+
+/* Hover emphasis stays on the item under the pointer. Names remain static. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  :where(a,button,.stat,.bar,.intro>.eyebrow,.cli,.role,.map,.section>h2,
+    .profile>div,.skillset article,#projects>.sub,#pathway li,#pathway>small,
+    .fstory>small,.fstory h2,.fstory p,.fscore b,.ftop,.fstep,.replayHint,
+    .labHead h3,#branch-demo>p,.simInspect,.simFeedback,.orders) {
+    transition:scale .38s cubic-bezier(.22,.68,.28,1);
+  }
+  :where(a,button,.stat,.bar,.intro>.eyebrow,.cli,.role,.section>h2,
+    .skillset article,#projects>.sub,#pathway li,#pathway>small,
+    .fstory>small,.fstory h2,.fstory p,.fscore b,.ftop,.fstep,.replayHint,
+    .labHead h3,#branch-demo>p,.simInspect,.simFeedback,.orders):hover {
+    scale:1.035;
+  }
+  :is(a,button,.stat,.fscore b):hover {scale:1.065}
+  :is(.intro>.eyebrow,.cli,.role,.bar,.section>h2,#projects>.sub,.fstory h2,.fstory p,#branch-demo>p){transform-origin:left center}
+  .map:has(#earth:hover),.profile>div:hover:not(:has(a:hover)){scale:1.022}
+  #pathway li a:hover{scale:none}
+  .work a{transition:scale .38s ease,translate .38s ease,border-color .38s ease,box-shadow .38s ease}
+  .work a:hover{scale:1.035;z-index:2}
+}
 </style></head>
 <body id="overview"><div class="sky"></div><canvas id="network-sky" aria-hidden="true"></canvas>
 <header><nav><a class="brand" href="#overview" aria-label="Michael Matthews home"><svg viewBox="0 0 62 36" fill="none" stroke="#ffce50" stroke-width="5"><path d="M3 33V5L16 20 29 5V33M39 3V33M58 3 41 18 59 33"/></svg><span>KAYX-OPS</span></a><div><a href="#flagship">▶ Demo</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#about">About</a></div><a class="gh" href="https://github.com/KayX-ops"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 5-7 7 7 7m8-14 7 7-7 7M14 2l-4 20"/></svg>GitHub</a></nav></header>
