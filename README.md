@@ -10,7 +10,7 @@ I build web applications and investigate what happens between a user’s device 
 
 | Project | Problem and result | Evidence |
 | --- | --- | --- |
-| **[Mzansi CloudOps 365](https://github.com/KayX-ops/MzansiCloudOps365)** · C#, React, SQL Server | Three organisations share a database. I tested administrator access in each workspace and checked how the API enforces membership. | [Architecture](https://github.com/KayX-ops/MzansiCloudOps365/blob/main/ARCHITECTURE.md) · [Tests](https://github.com/KayX-ops/MzansiCloudOps365/blob/main/TESTING.md) |
+| **[Mzansi CloudOps 365](https://github.com/KayX-ops/MzansiCloudOps365)** · C#, React, SQL Server | Three organisations share a database. The API checks workspace membership to limit access to each organisation’s data. | [Architecture](https://github.com/KayX-ops/MzansiCloudOps365/blob/main/ARCHITECTURE.md) · [Tests](https://github.com/KayX-ops/MzansiCloudOps365/blob/main/TESTING.md) |
 | **[Mzansi Metro Connect](https://github.com/KayX-ops/KayX-ops/tree/main/projects/mzansi-metro-connect)** · Cisco Packet Tracer | A Cape Town user reached the wrong FTP server. I corrected the DNS record and verified a file download across the simulated network. | [Topology](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/assets/topology.png) · [Incident journal](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/docs/incidents.md) |
 | **[Mzansi Network Operations Centre](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc)** · Linux, Zabbix, SNMP | I paused an endpoint to test missing-data detection. The alert stayed open for 44 seconds, excluding the time before detection. | [Measurements](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/03-noc/observations.txt) · [Run the lab](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/RUN.md) |
 
@@ -18,7 +18,7 @@ I build web applications and investigate what happens between a user’s device 
 
 ## Flagship · [Pretoria Branch Recovery](https://kayx-ops.github.io/#flagship)
 
-**The router could ping. The till couldn’t reach the ordering service.** In a Linux branch lab, four faults triggered automatic WAN failover. When both paths failed, the controller logged an escalation and kept the route stable. The HTTP test took **3.869 seconds** from fault injection to verified recovery.
+**The router could ping. The till couldn’t reach the ordering service.** In a Linux branch lab, four faults triggered automatic WAN failover. When both paths were blocked, the controller logged an escalation and held the route. The test harness then removed the block. The HTTP test took **3.869 seconds** from fault injection to verified recovery.
 
 [Replay all five incidents](https://kayx-ops.github.io/#flagship) · [Inspect the controller and logs](https://github.com/KayX-ops/KayX-ops/tree/main/projects/branch-recovery) · [Check the measured results](https://github.com/KayX-ops/KayX-ops/actions/runs/52651812378)
 
@@ -53,7 +53,7 @@ I’ve shared the network diagrams, configuration excerpts and test evidence. I�
 
 ## Three network support cases
 
-I designed three faults you can recreate in Cisco Packet Tracer. Each guide includes a starting configuration, a fix and a way to undo it.
+Each Packet Tracer guide includes a starting configuration, a fix and rollback steps. The 29 checks below model forwarding in Python. They do not run Cisco IOS or Packet Tracer.
 
 | Case | The question I wanted to answer |
 | --- | --- |
@@ -67,7 +67,7 @@ I designed three faults you can recreate in Cisco Packet Tracer. Each guide incl
 
 ### [Mzansi CloudOps 365](https://github.com/KayX-ops/MzansiCloudOps365)
 
-I built a local Windows app for managing IT assets and investigating simulated incidents. Three organisations share one SQL Server database. How do you keep an administrator’s access limited to the right workspaces?
+I built a local Windows web app for managing IT assets and investigating simulated incidents. Three organisations share one SQL Server database. How do you keep an administrator’s access limited to the right workspaces?
 
 I chose to check membership in the ASP.NET Core API on every workspace request. When browser sign-ins and API tests gave different results, I compared HTTP responses with SQL Server records to separate authentication failures from errors loading a workspace.
 
@@ -75,5 +75,5 @@ I chose to check membership in the ASP.NET Core API on every workspace request. 
 
 | Project | What I built | Stack |
 | --- | --- | --- |
-| [Spaza Tech Management](https://github.com/KayX-ops/Spaza-Tech-Management) | An inventory and sales application for a spaza shop. | React, ASP.NET Core Web API, SQL Server |
+| [Spaza Tech Management](https://github.com/KayX-ops/Spaza-Tech-Management) | Inventory and sales API with React source and screenshots. The frontend setup is incomplete. | React, ASP.NET Core Web API, SQL Server |
 | [Service Delivery Tracker](https://github.com/KayX-ops/service-delivery-tracker) | A prototype that gives residents a reference number to track a reported issue through to resolution. | Python, Django, HTML, CSS |

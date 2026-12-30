@@ -1,6 +1,6 @@
 # Branch outage drill
 
-**Kopano Michael Matthews · Pretoria · Independent practice**
+**Michael Kopano Matthews · Pretoria · Independent practice**
 
 ## Demonstrate it
 

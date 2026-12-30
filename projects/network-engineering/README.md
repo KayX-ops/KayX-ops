@@ -1,6 +1,6 @@
 # Mzansi network engineering walkthroughs
 
-**Walkthrough by Kopano Michael Matthews** · Pretoria, South Africa  
+**Walkthrough by Michael Kopano Matthews** · Pretoria, South Africa  
 **Qualification** · Diploma in ICT (Applications Development), NQF 6, Sol Plaatje University  
 **Specialisations** · Network engineering, network operations and software development  
 **Professional development** · Cisco CCNA preparation in progress

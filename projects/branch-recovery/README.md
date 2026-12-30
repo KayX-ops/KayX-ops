@@ -1,6 +1,6 @@
 # Pretoria branch recovery
 
-**Kopano Michael Matthews · Network engineering lab · AI-assisted implementation**
+**Michael Kopano Matthews · Network engineering lab · AI-assisted implementation**
 
 A router can still ping a provider while the till behind it cannot place an order. How can a branch restore service without sending every connection down an untested backup line?
 

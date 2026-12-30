@@ -205,7 +205,7 @@ section+section,footer{border-top:1px solid var(--edge)}.section{padding:50px 0}
 <section class="section profile" id="about"><h2>About me</h2><div>I’m Michael, an ICT graduate from Sol Plaatje University in Kimberley. I build web applications and trace network faults from the user’s device to the server.<p class="sub">Diploma in ICT (Applications Development), NQF 6 · Studies completed in 2026. Currently preparing for the Cisco CCNA.</p><p class="sub">I’m open to junior network engineering, NOC, network support and software development roles.</p><a href="https://www.linkedin.com/in/kopano-michael-5a77912a9/">Connect on LinkedIn</a></div></section>
 <section class="section" id="skills"><h2>Technical skills</h2>
 <div class="skillset" id="groups"></div></section>
-<section class="section" id="projects"><h2>Projects &amp; investigations</h2><p class="sub">Preview each project’s flow by hovering or focusing on a card. On touchscreens, previews appear below the tags.</p><div class="filters"></div><div class="work" aria-live="polite"></div></section>
+<section class="section" id="projects"><h2>Projects &amp; investigations</h2><p class="sub">Hover or focus to preview a project. The three support guides use offline Python checks. Build them in Packet Tracer to test device behaviour.</p><div class="filters"></div><div class="work" aria-live="polite"></div></section>
 <section id="pathway" aria-label="Engineering timeline"><small>Engineering timeline · Explore the work</small>
 <ol><li><a href="#about"><small>2024 – 2026</small><b>ICT diploma</b><span>Applications development at Sol Plaatje University.</span></a></li>
 <li><a href="https://github.com/KayX-ops/KayX-ops/tree/main/projects/mzansi-metro-connect"><small>2026 · Network design</small><b>Three cities, 22 devices ↗</b><span>Follow a DNS fault from Cape Town to the wrong server.</span></a></li>
@@ -214,11 +214,11 @@ section+section,footer{border-top:1px solid var(--edge)}.section{padding:50px 0}
 <div class="fstory"><small>★ &nbsp; Flagship project &nbsp; / &nbsp; 13</small>
 <h2 id="flagname">Pretoria Branch <br>Recovery</h2>
 <p class="fhook">The router could ping. The till couldn’t reach the order service.</p>
-<p>This Linux lab checks the service from a simulated till. It switches traffic only after a second WAN path passes both DNS and HTTP checks.</p>
+<p>This Linux lab checks the service from a simulated till. It switches traffic only after a second WAN path passes both DNS and HTTP checks. When both paths were blocked, the controller escalated and the test harness restored service.</p>
 <div class="fscore"><b>4</b> automatic failovers <i></i><b>1</b> escalation</div>
 <div class="flinks"><a class="action" href="https://github.com/KayX-ops/KayX-ops/tree/main/projects/branch-recovery">Explore the build ↗</a><a href="https://github.com/KayX-ops/KayX-ops/actions/runs/52651812378">Test results ↗</a></div></div>
 <div class="fconsole">
-<div class="ftop"><small>Incident replay</small><span>Recorded lab · Run 02</span></div>
+<div class="ftop"><small>Incident replay</small><span>Linux lab · 30 Dec 2026</span></div>
 <p class="replayHint">Pick a fault to replay the response.</p><div id="faults" role="group" aria-label="Select a recorded fault"><button type="button" aria-pressed="true">HTTP</button><button type="button" aria-pressed="false">DNS</button><button type="button" aria-pressed="false">Both paths</button><button type="button" aria-pressed="false">PAT</button><button type="button" aria-pressed="false">Link</button></div>
 <div id="fread"><div id="ftime"><b id="elapsed"></b><span id="tlabel"></span></div>
 <div class="replayTrack" aria-hidden="true"><i id="progressFill"></i></div><div id="routeStatus" role="status"></div><p id="fdesc"></p></div>
@@ -246,7 +246,7 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const repo='https://github.com/KayX-ops/',work=repo+'KayX-ops/tree/main/projects/',labs=work+'network-engineering/',cases=work+'network-support/';
 const categories=['Network engineering','Network support','Software development'];
 const entries=[
-[0,'Pretoria Branch Recovery','Five controlled outages. Four automatic failovers. One escalation when both paths failed.','#flagship','▶ Replay the outage · 4 sec'],
+[0,'Pretoria Branch Recovery','Five simulated faults triggered four automatic failovers and one escalation when both paths were blocked.','#flagship','▶ Replay the outage · 4 sec'],
 [0,'Network operations centre','A Zabbix endpoint stopped responding. Follow the SNMP counters, outage alarm and recovery.',labs+'03-noc','Zabbix · SNMP · Python'],
 [0,'Mzansi Metro Connect','Three offices, 22 devices and an FTP login that failed because DNS pointed to the wrong host.',work+'mzansi-metro-connect','Cisco Packet Tracer · DNS'],
 [0,'Enterprise campus','One member of the two-link bundle fails. Can Finance still obtain a lease and reach Sales?',labs+'01-campus','802.1Q · LACP · DHCP'],
@@ -257,8 +257,8 @@ const entries=[
 [1,'WAN continuity','Follow the return path to find why one branch cannot reach the other.',cases+'02-WAN-continuity','IP routing · Troubleshooting'],
 [1,'Guest isolation','Trace why a guest can reach a staff PC despite a deny rule in the configuration.',cases+'03-Guest-isolation','ACLs · Segmentation'],
 [2,'Mzansi CloudOps 365','Manage infrastructure and investigate incidents across three organisations sharing one database.',repo+'MzansiCloudOps365','C# · ASP.NET Core · React'],
-[2,'Spaza Tech Management','Record sales and track stock for a local spaza shop.',repo+'Spaza-Tech-Management','React · Web API · SQL Server'],
-[2,'Service Delivery Tracker','Report a municipal issue and follow it from submission to resolution with a reference number.',repo+'service-delivery-tracker','Python · Django']];
+[2,'Spaza Tech Management','Explore the sales and stock API, React source and screenshots for a spaza shop prototype.',repo+'Spaza-Tech-Management','React · Web API · SQL Server'],
+[2,'Service Delivery Tracker','Try a Django prototype that tracks a municipal issue by reference number.',repo+'service-delivery-tracker','Python · Django']];
 const skills=[
 ['Networking','Cisco IOS, VLANs, OSPF, LACP, DHCP, DNS, NAT and VPNs','M12 2h8v7h-8zM3 23h8v7H3zm18 0h8v7h-8zM16 9v7m-9 7v-7h18v7'],
 ['Monitoring & security','Zabbix, SNMP, syslog, Wireshark, TShark and WireGuard','M2 4h28v20H2zM11 30h10m-5-6v6M5 15h6l3-6 4 11 3-5h6'],

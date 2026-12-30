@@ -1,6 +1,6 @@
 # Reproduce the Mzansi network tests
 
-**Kopano Michael Matthews** · Network engineering, network operations and software development  
+**Michael Kopano Matthews** · Network engineering, network operations and software development  
 Diploma in ICT (Applications Development), NQF 6 · Sol Plaatje University · CCNA preparation in progress
 
 The [workflow](../../.github/workflows/mzansi-labs.yml) is the reference environment. Each job gets a new Ubuntu runner and a read-only repository token. It needs no customer data, cloud subscription or stored lab secret. Inspect the saved observations in the project folders without running privileged commands.
