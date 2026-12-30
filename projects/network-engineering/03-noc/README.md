@@ -1,5 +1,8 @@
 # The link is up. Should the ticket close?
 
+> **Change** · A paused endpoint stopped sending SNMP data. I resumed it after Zabbix raised a missing-data alert.  
+> **Result** · The Zabbix log shows the alert cleared 44 seconds after it opened.
+
 [Network engineering](../) / Network operations · Walkthrough 03
 
 **Walkthrough by Michael Kopano Matthews** · Pretoria, South Africa  

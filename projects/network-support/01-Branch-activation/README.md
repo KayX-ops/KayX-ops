@@ -1,5 +1,8 @@
 # 01 / Sales is online. Finance cannot reach its gateway.
 
+> **Change** · Finance lost its gateway because the trunk excluded VLAN 20. I added VLAN 20 without replacing VLAN 10.  
+> **Result** · The Python model confirmed both gateway paths worked. Rolling back isolated Finance again.
+
 **Ticket** · At a new branch two desks share one switch. Sales can reach its gateway. The Finance user has a static IP, so renewing DHCP won't help. Keep Sales connected throughout the change.
 
 ```mermaid

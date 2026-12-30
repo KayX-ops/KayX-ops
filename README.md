@@ -8,11 +8,12 @@ I build web applications and investigate what happens between a user’s device 
 
 ## Featured projects
 
-| Project | Problem and result | Evidence |
-| --- | --- | --- |
-| **[Mzansi CloudOps 365](https://github.com/KayX-ops/MzansiCloudOps365)** · C#, React, SQL Server | Three organisations share a database. The API checks workspace membership to limit access to each organisation’s data. | [Architecture](https://github.com/KayX-ops/MzansiCloudOps365/blob/main/ARCHITECTURE.md) · [Tests](https://github.com/KayX-ops/MzansiCloudOps365/blob/main/TESTING.md) |
-| **[Mzansi Metro Connect](https://github.com/KayX-ops/KayX-ops/tree/main/projects/mzansi-metro-connect)** · Cisco Packet Tracer | A Cape Town user reached the wrong FTP server. I corrected the DNS record and verified a file download across the simulated network. | [Topology](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/assets/topology.png) · [Incident journal](https://github.com/KayX-ops/KayX-ops/blob/main/projects/mzansi-metro-connect/docs/incidents.md) |
-| **[Mzansi Network Operations Centre](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc)** · Linux, Zabbix, SNMP | I paused an endpoint to test missing-data detection. The alert stayed open for 44 seconds, excluding the time before detection. | [Measurements](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/03-noc/observations.txt) · [Run the lab](https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/RUN.md) |
+| Role | Project and source | Outcome | Demo |
+| --- | --- | --- | --- |
+| Network operations | **[Pretoria Branch Recovery](https://github.com/KayX-ops/KayX-ops/tree/main/projects/branch-recovery)** | The till recovered in 3.869 seconds while a router ping alone missed the fault. | [Replay failover](https://kayx-ops.github.io/#flagship) |
+| NOC monitoring | **[Mzansi NOC](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc)** | Zabbix recorded 44 seconds from alarm to clearance. | [Replay the alert](https://kayx-ops.github.io/#noc-replay) |
+| IT support | **[Mzansi Metro Connect](https://github.com/KayX-ops/KayX-ops/tree/main/projects/mzansi-metro-connect)** | A corrected DNS record restored the Cape Town FTP download. | [Trace the DNS fix](https://kayx-ops.github.io/#metro-case) |
+| Application support | **[Mzansi CloudOps 365](https://github.com/KayX-ops/MzansiCloudOps365)** | Trace a simulated network fault through a React and ASP.NET Core project. | [Try the routing demo](https://kayx-ops.github.io/MzansiCloudOps365/#lab) |
 
 [![Mzansi lab verification](https://github.com/KayX-ops/KayX-ops/actions/workflows/mzansi-labs.yml/badge.svg)](https://github.com/KayX-ops/KayX-ops/actions/workflows/mzansi-labs.yml) [![Pretoria branch recovery](https://github.com/KayX-ops/KayX-ops/actions/workflows/branch-recovery.yml/badge.svg)](https://github.com/KayX-ops/KayX-ops/actions/workflows/branch-recovery.yml)
 

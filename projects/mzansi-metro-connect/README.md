@@ -1,5 +1,8 @@
 # Mzansi Metro Connect
 
+> **Change** · Cape Town reached the mail server over FTP. I corrected the DNS record from .40 to .50.  
+> **Result** · A fresh lookup returned .50 and the client downloaded all 341 bytes of metro.txt in Packet Tracer.
+
 **Michael Kopano Matthews** · Cisco Packet Tracer 9.0.1 · Johannesburg, Pretoria and Cape Town
 
 I built a three-office network to answer a practical question. Can one team manage a shared set of services while giving each office different access rights? I configured OSPF, centralised DHCP and DNS, deployed an intranet, mail and file sharing, then tested what users could still reach during outages.

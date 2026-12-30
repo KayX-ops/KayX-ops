@@ -1,5 +1,8 @@
 # Which interface did the administrator arrive on?
 
+> **Change** · Guests needed the public portal without access to staff services. I restricted guest traffic with nftables.  
+> **Result** · Linux tests blocked guest HTTPS to the internal server and SSH to the router. Staff HTTPS and the public portal still worked.
+
 [Network engineering](../) / Branch security · Walkthrough 05
 
 **Walkthrough by Michael Kopano Matthews** · Pretoria, South Africa  

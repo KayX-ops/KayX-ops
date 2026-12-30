@@ -1,5 +1,8 @@
 # The router can ping. Why is the customer still offline?
 
+> **Change** · The backup route worked, but customer requests timed out. I moved PAT to the backup interface.  
+> **Result** · After a 3,002 ms timeout, the provider logged HTTP 200 from the backup address.
+
 [Network engineering](../) / ISP operations · Walkthrough 02
 
 **Walkthrough by Michael Kopano Matthews** · Pretoria, South Africa  

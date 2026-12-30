@@ -1,5 +1,8 @@
 # Pretoria branch recovery
 
+> **Change** · The till lost HTTP access while router pings passed. The controller tested DNS and HTTP before switching WANs.  
+> **Result** · The till received HTTP 200 after 3.869 seconds in the recorded Linux run.
+
 **Michael Kopano Matthews · Network engineering lab · AI-assisted implementation**
 
 A router can still ping a provider while the till behind it cannot place an order. How can a branch restore service without sending every connection down an untested backup line?
