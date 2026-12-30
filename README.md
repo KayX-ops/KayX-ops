@@ -75,5 +75,5 @@ I chose to check membership in the ASP.NET Core API on every workspace request. 
 
 | Project | What I built | Stack |
 | --- | --- | --- |
-| [Spaza Tech Management](https://github.com/KayX-ops/Spaza-Tech-Management) | Inventory and sales API with React source and screenshots. The frontend setup is incomplete. | React, ASP.NET Core Web API, SQL Server |
+| [Spaza Tech Management](https://github.com/KayX-ops/Spaza-Tech-Management) | Record a sale and check updated stock in a [runnable local demo](https://github.com/KayX-ops/Spaza-Tech-Management#run-the-local-demo). | React, ASP.NET Core Web API, SQL Server |
 | [Service Delivery Tracker](https://github.com/KayX-ops/service-delivery-tracker) | A prototype that gives residents a reference number to track a reported issue through to resolution. | Python, Django, HTML, CSS |
