@@ -38,45 +38,68 @@ section+section,footer{border-top:1px solid var(--edge)}.section{padding:50px 0}
 .fstep:last-child:before{background:var(--gold)}.fstep time{color:#b4d9ff;font:14px monospace}.fstep.pending{opacity:.28}.ffoot{border-top:1px solid var(--edge);padding-top:16px}.ffoot button{color:var(--gold);font-weight:700;font-size:14px}
 @media(max-width:930px){#flagship{grid-template-columns:1fr}.fstory h2 br{display:none}.fstory h2 br:after{content:' '}.fstory h2{max-width:620px}}
 @media(max-width:520px){#flagship{padding:17px;gap:18px}.fconsole{padding:14px}.fscore{font-size:12px;gap:5px}.fscore i{margin:0 2px}.flinks{font-size:14px;gap:12px}.fstep,.fstep time{font-size:13px}#faults button{font-size:13px;padding:6px 8px}.fstory small{font-size:11px}.fstory h2 br{display:block}}
+
+.quickdemo{display:inline-flex;align-items:center;gap:10px;color:var(--gold);margin-top:18px;font-size:15px;font-weight:bold}
+.quickdemo span{display:grid;place-items:center;border-radius:50%;width:25px;height:25px;background:var(--gold);color:#081729;padding-left:2px;font-size:11px}
+.quickdemo em{font:13px monospace;color:var(--muted)}
+.quickdemo:hover span,#freplay:hover{background:white;color:#061123}
+.work a[href="#flagship"]{border-color:#a58441}
+.work a[href="#flagship"] span,nav a[href="#flagship"]{color:var(--gold)}
+.fconsole .replayHint{font-size:14px;margin-top:12px}
+#faults{margin:9px 0 15px}
+#elapsed,.fscore b{font-variant-numeric:tabular-nums}
+#elapsed{display:inline-block;min-width:3.35em}
+#ftime span{white-space:nowrap;display:inline-block}
+.replayTrack{height:4px;background:#233c61;border-radius:5px;margin:8px 0 12px;overflow:hidden}
+#progressFill{display:block;height:100%;background:linear-gradient(90deg,#359fff,#ffce50);transform-origin:left}
+#routeStatus{font-size:14px;font-weight:700;color:var(--gold)}
+.fstep.current,.fstep.current time{color:var(--gold)}
+.fstep.current:before{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+#freplay{padding:9px 13px;border-radius:6px;background:var(--gold);color:#071833}
+@media(prefers-reduced-motion:no-preference){.quickdemo span{animation:beacon 1.8s ease-out 3}@keyframes beacon{0%{box-shadow:0 0 0 0 #ffce5066}100%{box-shadow:0 0 0 10px transparent}}}
+@media(max-width:520px){.quickdemo{font-size:14px;gap:8px}#ftime span{margin-left:0;display:block}.controls span{font-size:12px}.ffoot{gap:12px}}
 </style></head>
 <body id="overview"><div class="sky"></div>
-<header><nav><a class="brand" href="#overview" aria-label="Michael Matthews home"><svg viewBox="0 0 62 36" fill="none" stroke="#ffce50" stroke-width="5"><path d="M3 33V5L16 20 29 5V33M39 3V33M58 3 41 18 59 33"/></svg><span>KAYX-OPS</span></a><div><a href="#flagship">Flagship</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#about">About</a></div><a class="gh" href="https://github.com/KayX-ops"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 5-7 7 7 7m8-14 7 7-7 7M14 2l-4 20"/></svg>GitHub</a></nav></header>
+<header><nav><a class="brand" href="#overview" aria-label="Michael Matthews home"><svg viewBox="0 0 62 36" fill="none" stroke="#ffce50" stroke-width="5"><path d="M3 33V5L16 20 29 5V33M39 3V33M58 3 41 18 59 33"/></svg><span>KAYX-OPS</span></a><div><a href="#flagship">▶ Demo</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#about">About</a></div><a class="gh" href="https://github.com/KayX-ops"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 5-7 7 7 7m8-14 7 7-7 7M14 2l-4 20"/></svg>GitHub</a></nav></header>
 <main><section class="hero">
 <div class="intro"><div class="eyebrow"><svg width="16" height="19" viewBox="0 0 16 20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M8 19Q-5 5 8 1Q21 5 8 19Z"/><circle cx="8" cy="7" r="2.4"/></svg>Pretoria, South Africa</div>
 <h1>Michael Kopano<span>Matthews</span></h1>
 <p class="role">Network engineering <b>+</b> <span>Software development</span></p>
 <div class="stats"><div class="stat"><b>13</b><span>Projects &amp; cases</span></div><div class="stat"><b>7</b><span>CI jobs passed</span></div><div class="stat"><b>3</b><span>Connected cities</span></div></div>
 <div class="breakdown"><div class="bar">Network engineering<div class="track"><i style="--size:100%;--tone:#ffce50"></i></div><strong>7</strong></div><div class="bar">Network support<div class="track"><i style="--size:42.86%;--tone:#48acff"></i></div><strong>3</strong></div><div class="bar">Software development<div class="track"><i style="--size:42.86%;--tone:#a3d9ff"></i></div><strong>3</strong></div></div>
-<div class="row"><a href="#projects" class="action">Explore projects</a><a href="https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/Mzansi_Network_Lab_Results.pdf" class="report">Lab report (PDF)</a></div></div>
+<div class="row"><a href="#projects" class="action">Explore projects</a><a href="https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/Mzansi_Network_Lab_Results.pdf" class="report">Lab report (PDF)</a></div>
+<a class="quickdemo" href="#flagship"><span aria-hidden="true">▶</span> Watch automatic failover <em>4 sec</em></a></div>
 <div class="map"><canvas id="earth" aria-label="Rotating globe with routes between Pretoria, Johannesburg and Cape Town. Use the city buttons for lab details."></canvas>
 <button class="city">Pretoria</button><button class="city">Johannesburg</button><button class="city">Cape Town</button>
 <div class="citynote" hidden><button aria-label="Close city details">×</button><div></div></div>
 <div class="controls"><button id="pause" aria-label="Pause animation"></button><span>Drag globe · Select a city</span><button id="reset" aria-label="Reset globe" title="Reset globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg></button></div></div>
 </section>
-<section id="flagship" aria-labelledby="flagname">
-<div class="fstory"><small>★ &nbsp; Flagship project &nbsp; / &nbsp; 13</small>
-<h2 id="flagname">Pretoria Branch <br>Recovery</h2>
-<p class="fhook">The router could ping. The till couldn’t place an order.</p>
-<p>A branch needs to know whether staff can use the service. This Linux lab tests a request from the till, checks a second WAN path and switches only when the backup works.</p>
-<div class="fscore"><b>4</b> automatic failovers <i></i><b>1</b> escalation</div>
-<div class="flinks"><a class="action" href="https://github.com/KayX-ops/KayX-ops/tree/main/projects/branch-recovery">Explore the build ↗</a><a href="https://github.com/KayX-ops/KayX-ops/actions/runs/52651812378">Test results ↗</a></div></div>
-<div class="fconsole">
-<div class="ftop"><small>Incident replay</small><span>Recorded lab · Run 02</span></div>
-<div id="faults" role="group" aria-label="Select a recorded fault"><button type="button" aria-pressed="true">HTTP</button><button type="button" aria-pressed="false">DNS</button><button type="button" aria-pressed="false">Both paths</button><button type="button" aria-pressed="false">PAT</button><button type="button" aria-pressed="false">Link</button></div>
-<div id="fread" aria-live="polite" aria-atomic="true"><div id="ftime"></div><p id="fdesc"></p></div>
-<div id="ftimeline"></div><div class="ffoot"><button type="button" id="freplay">▶ &nbsp; Replay incident</button><a href="https://github.com/KayX-ops/KayX-ops/tree/main/projects/branch-recovery/evidence">View logs ↗</a></div>
-</div></section>
+
 <section class="section" id="skills"><h2>Technical skills</h2>
 <div class="skillset" id="groups"></div></section>
 <section class="section" id="projects"><h2>Projects &amp; investigations</h2><p class="sub">Browse configurations, lab results, troubleshooting notes and source code on GitHub.</p><div class="filters"></div><div class="work" aria-live="polite"></div></section>
 <section class="section profile" id="about"><h2>About me</h2><div>I’m Michael, an ICT graduate from Sol Plaatje University in Kimberley. I build web applications and trace network faults from the user’s device to the server.<p class="sub">Diploma in ICT (Applications Development), NQF 6 · Studies completed in 2026. Currently preparing for the Cisco CCNA.</p><p class="sub">I’m open to junior network engineering, NOC, network support and software development roles.</p><a href="https://www.linkedin.com/in/kopano-michael-5a77912a9/">Connect on LinkedIn</a></div></section>
+<section id="flagship" aria-labelledby="flagname">
+<div class="fstory"><small>★ &nbsp; Flagship project &nbsp; / &nbsp; 13</small>
+<h2 id="flagname">Pretoria Branch <br>Recovery</h2>
+<p class="fhook">The router could ping. The till couldn’t reach the order service.</p>
+<p>This Linux lab checks the service from a simulated till. It switches traffic only after a second WAN path passes both DNS and HTTP checks.</p>
+<div class="fscore"><b>4</b> automatic failovers <i></i><b>1</b> escalation</div>
+<div class="flinks"><a class="action" href="https://github.com/KayX-ops/KayX-ops/tree/main/projects/branch-recovery">Explore the build ↗</a><a href="https://github.com/KayX-ops/KayX-ops/actions/runs/52651812378">Test results ↗</a></div></div>
+<div class="fconsole">
+<div class="ftop"><small>Incident replay</small><span>Recorded lab · Run 02</span></div>
+<p class="replayHint">Pick a fault to replay the response.</p><div id="faults" role="group" aria-label="Select a recorded fault"><button type="button" aria-pressed="true">HTTP</button><button type="button" aria-pressed="false">DNS</button><button type="button" aria-pressed="false">Both paths</button><button type="button" aria-pressed="false">PAT</button><button type="button" aria-pressed="false">Link</button></div>
+<div id="fread"><div id="ftime"><b id="elapsed"></b><span id="tlabel"></span></div>
+<div class="replayTrack" aria-hidden="true"><i id="progressFill"></i></div><div id="routeStatus" role="status"></div><p id="fdesc"></p></div>
+<div id="ftimeline"></div><div class="ffoot"><button type="button" id="freplay">▶ &nbsp; Replay incident</button><a href="https://github.com/KayX-ops/KayX-ops/tree/main/projects/branch-recovery/evidence">View logs ↗</a></div>
+</div></section>
 </main><footer><span>Michael Kopano Matthews · Pretoria</span><span>Illustrative routes · Geography by Natural Earth</span><a href="#overview">Back to top</a></footer>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const repo='https://github.com/KayX-ops/',work=repo+'KayX-ops/tree/main/projects/',labs=work+'network-engineering/',cases=work+'network-support/';
 const categories=['Network engineering','Network support','Software development'];
 const entries=[
-[0,'Pretoria Branch Recovery','Five controlled outages. Four automatic failovers. One escalation when both paths failed.',work+'branch-recovery','Python · BIRD · nftables'],
+[0,'Pretoria Branch Recovery','Five controlled outages. Four automatic failovers. One escalation when both paths failed.','#flagship','▶ Replay the outage · 4 sec'],
 [0,'Network operations centre','A Zabbix endpoint stopped responding. Follow the SNMP counters, outage alarm and recovery.',labs+'03-noc','Zabbix · SNMP · Python'],
 [0,'Mzansi Metro Connect','Three offices, 22 devices and an FTP login that failed because DNS pointed to the wrong host.',work+'mzansi-metro-connect','Cisco Packet Tracer · DNS'],
 [0,'Enterprise campus','One member of the two-link bundle fails. Can Finance still obtain a lease and reach Sales?',labs+'01-campus','802.1Q · LACP · DHCP'],
@@ -95,7 +118,7 @@ const skills=[
 ['Programming languages','Python, C#, JavaScript, Java, SQL and Bash','M10 7 2 16l8 9m12-18 8 9-8 9M19 3l-6 26'],
 ['Development tools','ASP.NET Core, React, Django, Docker, GitHub Actions and Linux','M2 8l14-6 14 6-14 7zM2 15l14 7 14-7M2 22l14 7 14-7']];
 $('#groups').innerHTML=skills.map(([t,p,d])=>'<article><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="'+d+'"/></svg><h3>'+t+'</h3><p>'+p+'</p></article>').join('');
-function show(n){all('.filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('.work').innerHTML=entries.filter(e=>!n||e[0]===n-1).map(([i,title,desc,url,tags])=>'<a href="'+url+'"><small>'+categories[i]+'</small><h3>'+title+'</h3><p>'+desc+'</p><span>'+tags+'</span></a>').join('')}
+function show(n){all('.filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('.work').innerHTML=entries.filter(e=>!n||e[0]===n-1).map(([i,title,desc,url,tags])=>'<a href="'+url+'"><small>'+(url==='#flagship'?'★ Flagship demo':categories[i])+'</small><h3>'+title+'</h3><p>'+desc+'</p><span>'+tags+'</span></a>').join('')}
 ;['All work',...categories].forEach((s,n)=>{let b=document.createElement('button');b.textContent=s+' ('+entries.filter(e=>!n||e[0]===n-1).length+')';b.onclick=()=>show(n);$('.filters').append(b)});show(0);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let paused=reduce, time=0, yaw=15, tilt=-11, drag=null, frame=0, last=0, start=performance.now();
@@ -281,17 +304,75 @@ const cases=[
 ['Primary PAT disabled','The router still had connectivity, but the till’s DNS replies never came back. The backup translated the source and restored access.'],
 ['Primary link down','The primary interface went down. The till reached the service through the backup and returned to primary after five healthy checks.']];
 const el=id=>document.getElementById(id),buttons=[...el('faults').children],play=el('freplay');
-let timers=[],selected=0;
-function render(i,animate=false){
-timers.forEach(clearTimeout);timers=[];selected=i;
-buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-const [detect,action,end]=times[i],labels=[cases[i][0],'Incident detected',i===2?'Escalated · route held':'Backup verified','Service confirmed'],ts=[0,detect,action,end];
-const showTime=t=>{el('ftime').innerHTML=t.toFixed(3)+' s<span>'+(t===end?'to verified recovery':'elapsed')+'</span>'};
-showTime(animate?0:end);el('fdesc').textContent=cases[i][1];
-el('ftimeline').innerHTML=labels.map((v,k)=>'<div class="fstep'+(animate&&k?' pending':'')+'">'+v+'<time>+'+ts[k].toFixed(3)+' s</time></div>').join('');
-play.textContent=animate?'■  End replay':'▶  Replay incident';
-if(animate)ts.forEach((t,k)=>{if(k)timers.push(setTimeout(()=>{el('ftimeline').children[k].classList.remove('pending');showTime(t);if(k===3){timers=[];play.textContent='▶  Replay incident'}},t*1000))});
+const quiet=matchMedia('(prefers-reduced-motion: reduce)'),panel=el('flagship'),consoleBox=panel.querySelector('.fconsole');
+let selected=0,frame=0,playing=false,seen=false,waiting=false;
+function count(node,total){
+  if(quiet.matches)return;
+  const start=performance.now();
+  function tick(now){
+    const k=Math.min(1,Math.max(0,(now-start)/1050));
+    node.textContent=Math.floor(total*(1-(1-k)**2));
+    if(k<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 }
-buttons.forEach((b,i)=>b.onclick=()=>render(i));play.onclick=()=>render(selected,!timers.length);render(0);
+function render(i,mode='static'){
+  cancelAnimationFrame(frame);selected=i;waiting=false;playing=mode==='play';
+  const intro=mode==='count'&&!quiet.matches;
+  const [detect,action,end]=times[i],ts=[0,detect,action,end];
+  const labels=[cases[i][0],'Incident detected',i===2?'Escalated · route held':'Backup verified','Service confirmed'];
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  el('fdesc').textContent=cases[i][1];
+  el('ftimeline').innerHTML=labels.map((v,k)=>'<div class="fstep">'+v+'<time>+'+ts[k].toFixed(3)+' s</time></div>').join('');
+  const steps=[...el('ftimeline').children];
+  const stamp=el('elapsed'),caption=el('tlabel'),bar=el('progressFill'),status=el('routeStatus');
+  function paint(t){
+    const finished=t>=end;
+    stamp.textContent=t.toFixed(3)+' s';
+    caption.textContent=playing&&!finished?'elapsed':'to verified recovery';
+    bar.style.transform='scaleX('+(t/end)+')';
+    if(playing||finished){
+      const idx=finished?3:t>=action?2:t>=detect?1:0;
+      steps.forEach((s,k)=>{s.classList.toggle('pending',k>idx);s.classList.toggle('current',k===idx&&playing&&!finished)});
+      status.textContent=finished?(i===2?'Test harness restored service':'Backup WAN · HTTP 200'):idx===2?(i===2?'Both paths down · escalated':'Backup WAN · verifying service'):idx===1?'Checking alternate path':'Primary WAN · request failed';
+    }else status.textContent='Recorded incident · Pretoria';
+    if(intro)steps.forEach((s,k)=>s.lastElementChild.textContent='+'+(ts[k]*t/end).toFixed(3)+' s');
+    if(finished){playing=false;play.textContent='▶  Replay incident'}
+  }
+  if(!playing&&!intro){paint(end);return}
+  play.textContent=playing?'■  End replay':'▶  Replay incident';
+  const start=performance.now(),duration=intro?1050:end*1000;
+  function advance(now){
+    const k=Math.min(1,Math.max(0,(now-start)/duration));
+    const t=k===1?end:end*(intro?1-(1-k)**2:k);
+    if(!quiet.matches||k===1)paint(t);
+    else paint(ts.filter(v=>v<=t).pop());
+    if(k<1)frame=requestAnimationFrame(advance);
+  }
+  advance(start);
+}
+function reveal(){
+  if(waiting){seen=true;render(0,'play')}
+  else if(!seen){seen=true;render(selected,'count')}
+}
+buttons.forEach((b,i)=>b.onclick=()=>{seen=true;render(i,'play')});
+play.onclick=()=>{seen=true;render(selected,playing?'static':'play')};
+render(0);
+const visible=()=>{const r=consoleBox.getBoundingClientRect();return Math.min(r.bottom,innerHeight)-Math.max(0,r.top)>Math.min(innerHeight,r.height)*.42};
+function check(){if((waiting||!seen)&&visible())reveal()}
+addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href="#flagship"]');
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  waiting=true;
+  if(innerWidth<=930){e.preventDefault();history.pushState(null,'','#flagship');consoleBox.scrollIntoView({block:'center',behavior:quiet.matches?'instant':'smooth'})}
+  requestAnimationFrame(check);
+});
+const totals=[...panel.querySelectorAll('.fscore b')];
+if('IntersectionObserver' in window){
+ const obs=new IntersectionObserver(items=>items.forEach(item=>{if(item.isIntersecting){obs.unobserve(item.target);count(item.target,Number(item.target.textContent))}}));
+ totals.forEach(n=>obs.observe(n));
+}
+check();
 })();
 </script></body></html>
