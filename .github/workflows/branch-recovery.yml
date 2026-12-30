@@ -1,0 +1,37 @@
+name: Pretoria branch recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['projects/branch-recovery/**.py', 'projects/branch-recovery/lab.sh', '.github/workflows/branch-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  exercise:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check controller decisions
+        working-directory: projects/branch-recovery
+        run: python3 -m unittest -v
+      - name: Install lab tools
+        run: |
+          sudo apt-get -o Acquire::Retries=2 update -qq
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y bird2 nftables dnsmasq-base iputils-ping
+      - name: Exercise real data paths
+        working-directory: projects/branch-recovery
+        run: |
+          sudo bash lab.sh
+          echo '### Measured branch recovery (seconds)' >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+          cat run-*/summary.json >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: branch-evidence
+          path: projects/branch-recovery/run-*/
+          retention-days: 14
