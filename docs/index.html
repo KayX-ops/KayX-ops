@@ -165,6 +165,7 @@ section+section,footer{border-top:1px solid var(--edge)}.section{padding:50px 0}
 
 /* Hover emphasis stays on the item under the pointer. Names remain static. */
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .intro :is(.eyebrow,.cli,.role,.stat,.bar){pointer-events:auto}
   :where(a,button,.stat,.bar,.intro>.eyebrow,.cli,.role,.map,.section>h2,
     .profile>div,.skillset article,#projects>.sub,#pathway li,#pathway>small,
     .fstory>small,.fstory h2,.fstory p,.fscore b,.ftop,.fstep,.replayHint,
