@@ -92,28 +92,99 @@ section+section,footer{border-top:1px solid var(--edge)}.section{padding:50px 0}
   .work a{transition:translate .38s ease,border-color .38s ease,box-shadow .38s ease}
   @media(hover:hover){.work a:hover{translate:0 -4px;box-shadow:0 12px 30px #01081359}}
 }
+
+.intro .cli{font:clamp(12px,1.1vw,15px)/1.5 monospace;color:#b8d8ff;min-height:1.5em;margin:13px 0 0}
+.cli b{color:var(--blue)}.cli i{display:inline-block;width:7px;height:1em;vertical-align:-2px;background:var(--gold);margin-left:3px}
+.intro .demoLinks{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:baseline}
+.demoLinks a:last-child{color:var(--blue);font-size:14px;font-weight:bold}
+.journey{position:absolute;bottom:-4.5%;left:50%;transform:translateX(-50%);font-size:13px;color:var(--gold);white-space:nowrap;pointer-events:none}
+.work .miniPath{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;width:100%;color:#c4e1ff;gap:5px;font-size:12px;margin:0}
+.miniPath b{padding:3px 6px;border:1px solid #34557f;background:#07182e;border-radius:5px;font-weight:500}
+.miniPath i{height:1px;background:#5276a2;position:relative}
+.miniPath i:after{content:"";display:block;position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+@media(hover:hover) and (pointer:fine){
+.work a{position:relative;overflow:hidden}
+.work .miniPath{position:absolute;left:0;bottom:0;padding:16px 20px 19px;background:#0b213f;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .45s}
+.work a:hover .miniPath,.work a:focus-visible .miniPath{opacity:1;transform:none}
+.work a>span:not(.miniPath){min-height:22px}
+.work a:hover>span:not(.miniPath),.work a:focus-visible>span:not(.miniPath){opacity:0}
+}
+#pathway{padding:32px 0 46px;border-top:1px solid var(--edge)}
+#pathway ol{display:grid;grid-template-columns:repeat(4,1fr);padding:0;list-style:none;margin:26px 0 0}
+#pathway li{border-top:1px solid #38567e;position:relative;padding:19px 24px 0 0}
+#pathway li:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--blue);position:absolute;left:0;top:-6px;box-shadow:0 0 0 5px #112b48}
+#pathway li:last-child:before{background:var(--gold)}
+#pathway b{display:block;font-size:17px;margin:6px 0}
+#pathway span{color:var(--muted);font-size:14px}
+#pathway a:hover span{color:white}
+#branch-demo{grid-column:1/-1;border-top:1px solid #355276;padding-top:30px;scroll-margin-top:28px;min-width:0}
+.labHead,.labControls,.simFeedback{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.labHead{justify-content:space-between}
+.labHead h3{font-size:clamp(22px,2.4vw,33px);letter-spacing:-.035em;margin:5px 0}
+#branch-demo p{color:var(--muted);line-height:1.55}
+#branch-demo button{border-radius:7px;padding:9px 14px;border:1px solid #45658b;background:#0b2342;font-size:14px;font-weight:700}
+#branch-demo button:hover,#branch-demo button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.simGrid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin:22px 0}
+.simDiagram,.simInspect{border-radius:12px;border:1px solid #2c4669;background:#07162c;padding:22px;min-width:0}
+.simDiagram{background:radial-gradient(#234265 1px,transparent 1px) center/18px 18px,#06152b;text-align:center;display:flex;flex-direction:column;justify-content:center}
+#nodes{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center}
+#nodes i{height:2px;background:#5d93ca}
+.legs{display:flex;position:relative;justify-content:space-between;padding:0 6%;margin:18px 0;border-block:2px solid #4e76a0}
+.legs:before,.legs:after{position:absolute;content:'';height:20px;width:2px;background:#6494bc}
+.legs:before{top:-20px;right:36px}.legs:after{bottom:-20px;left:50%}
+.wire{display:grid;place-items:center;position:relative;padding:21px 0;--wire:#6697c1}
+.wire:before{content:'';position:absolute;top:0;height:100%;background:var(--wire);width:2px}
+.wire button{position:relative;z-index:1}
+.wire[data-state=selected]{--wire:var(--gold)}.wire[data-state=down]{--wire:#f68a86}
+#branch-demo .wire button{color:var(--wire);border-color:var(--wire)}
+#branch-demo .wire button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}
+.orders{align-self:center}
+.simInspect pre{font:14px/1.65 monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#d7eeff;margin:14px 0;padding:13px;background:#040e1e;border-radius:6px}
+.simInspect p,.simFeedback{font-size:15px}
+.simFeedback{margin:17px 0 12px;padding:15px 17px;border-left:3px solid var(--gold);background:#08152a}
+.simFeedback strong{color:var(--gold)}
+#branch-demo .labFoot{font-size:13px}
+#branch-demo #cutP{background:var(--gold);color:#081930;border-color:var(--gold)}
+@media(prefers-reduced-motion:no-preference){
+@keyframes blinkMark{50%{opacity:0}}
+.cli i{animation:blinkMark 1s steps(1) 5}
+@keyframes passHop{from{right:95%}to{right:0%}}
+.work a:hover .miniPath i:after,.work a:focus-visible .miniPath i:after{animation:passHop 1.1s ease-in-out infinite}
+.miniPath i:nth-child(4):after{animation-delay:.48s!important}
+@keyframes transit{from{top:0}to{top:96%}}
+.wire[data-state=selected]:after{content:'';position:absolute;width:7px;height:7px;background:#fff;border-radius:50%;box-shadow:0 0 10px var(--gold);animation:transit 2.3s linear infinite}
+#pathway.reveal-in{animation:cardEntrance 1.15s var(--entrance-ease) backwards}
+}
+@media(max-width:990px){.simGrid{grid-template-columns:1fr}.journey{bottom:-10%}.demoLinks a:last-child{font-size:13px}.intro .demoLinks{gap:6px 12px}}
+@media(max-width:780px){.map{margin-bottom:44px}#pathway ol{grid-template-columns:repeat(2,1fr);row-gap:27px}.journey{bottom:-12%}}
+@media(max-width:520px){#pathway ol{grid-template-columns:1fr}#pathway li{padding:0 0 22px 20px;border-left:1px solid #49688b;border-top:0}#pathway li:before{top:5px;left:-5px}#pathway ol{gap:0}.simDiagram,.simInspect{padding:12px}#branch-demo button{font-size:13px;padding:9px 8px}.legs{padding:0 1%;gap:8px}.wire{flex:1}.intro .cli{font-size:11px}.journey{bottom:-14%;font-size:12px}.labControls{gap:8px}.simGrid{margin:16px 0;gap:12px}.simFeedback{gap:5px}}
+@media(prefers-reduced-motion:reduce){.work .miniPath{transition:none}}
 </style></head>
 <body id="overview"><div class="sky"></div>
 <header><nav><a class="brand" href="#overview" aria-label="Michael Matthews home"><svg viewBox="0 0 62 36" fill="none" stroke="#ffce50" stroke-width="5"><path d="M3 33V5L16 20 29 5V33M39 3V33M58 3 41 18 59 33"/></svg><span>KAYX-OPS</span></a><div><a href="#flagship">▶ Demo</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#about">About</a></div><a class="gh" href="https://github.com/KayX-ops"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 5-7 7 7 7m8-14 7 7-7 7M14 2l-4 20"/></svg>GitHub</a></nav></header>
 <main><section class="hero">
 <div class="intro"><div class="eyebrow"><svg width="16" height="19" viewBox="0 0 16 20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M8 19Q-5 5 8 1Q21 5 8 19Z"/><circle cx="8" cy="7" r="2.4"/></svg>Pretoria, South Africa</div>
-<h1>Michael Kopano<span>Matthews</span></h1>
+<div class="cli" aria-label="Cisco IOS command example: show ip ospf neighbor"><span aria-hidden="true"><b>PTA-R1# </b><span id="typedLine">show ip ospf neighbor</span><i></i></span></div><h1>Michael Kopano<span>Matthews</span></h1>
 <p class="role">Network engineering <b>+</b> <span>Software development</span></p>
 <div class="stats"><div class="stat"><b>13</b><span>Projects &amp; cases</span></div><div class="stat"><b>7</b><span>CI jobs passed</span></div><div class="stat"><b>3</b><span>Connected cities</span></div></div>
 <div class="breakdown"><div class="bar">Network engineering<div class="track"><i style="--size:100%;--tone:#ffce50"></i></div><strong>7</strong></div><div class="bar">Network support<div class="track"><i style="--size:42.86%;--tone:#48acff"></i></div><strong>3</strong></div><div class="bar">Software development<div class="track"><i style="--size:42.86%;--tone:#a3d9ff"></i></div><strong>3</strong></div></div>
 <div class="row"><a href="#projects" class="action">Explore projects</a><a href="https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/Mzansi_Network_Lab_Results.pdf" class="report">Lab report (PDF)</a></div>
-<a class="quickdemo" href="#flagship"><span aria-hidden="true">▶</span> Watch automatic failover <em>4 sec</em></a></div>
+<div class="demoLinks"><a class="quickdemo" href="#flagship"><span aria-hidden="true">▶</span> Watch automatic failover <em>4 sec</em></a><a href="#branch-demo">Try a WAN outage ↓</a></div></div>
 <div class="map"><canvas id="earth" aria-label="Rotating globe with routes between Pretoria, Johannesburg and Cape Town. Use the city buttons for lab details."></canvas>
 <button class="city">Pretoria</button><button class="city">Johannesburg</button><button class="city">Cape Town</button>
 <div class="citynote" hidden><button aria-label="Close city details">×</button><div></div></div>
-<div class="controls"><button id="pause" aria-label="Pause animation"></button><span>Drag globe · Select a city</span><button id="reset" aria-label="Reset globe" title="Reset globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg></button></div></div>
+<span class="journey" id="journey">Pretoria · Johannesburg · Cape Town</span><div class="controls"><button id="pause" aria-label="Pause animation"></button><span>Drag globe · Select a city</span><button id="reset" aria-label="Reset globe" title="Reset globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg></button></div></div>
 </section>
 
 <section class="section" id="skills"><h2>Technical skills</h2>
 <div class="skillset" id="groups"></div></section>
-<section class="section" id="projects"><h2>Projects &amp; investigations</h2><p class="sub">Browse configurations, lab results, troubleshooting notes and source code on GitHub.</p><div class="filters"></div><div class="work" aria-live="polite"></div></section>
+<section class="section" id="projects"><h2>Projects &amp; investigations</h2><p class="sub">Preview each project’s flow by hovering or focusing on a card. On touchscreens, previews appear below the tags.</p><div class="filters"></div><div class="work" aria-live="polite"></div></section>
 <section class="section profile" id="about"><h2>About me</h2><div>I’m Michael, an ICT graduate from Sol Plaatje University in Kimberley. I build web applications and trace network faults from the user’s device to the server.<p class="sub">Diploma in ICT (Applications Development), NQF 6 · Studies completed in 2026. Currently preparing for the Cisco CCNA.</p><p class="sub">I’m open to junior network engineering, NOC, network support and software development roles.</p><a href="https://www.linkedin.com/in/kopano-michael-5a77912a9/">Connect on LinkedIn</a></div></section>
-<section id="flagship" aria-labelledby="flagname">
+<section id="pathway" aria-label="Engineering timeline"><small>Engineering timeline · Explore the work</small>
+<ol><li><a href="#about"><small>2024 – 2026</small><b>ICT diploma</b><span>Applications development at Sol Plaatje University.</span></a></li>
+<li><a href="https://github.com/KayX-ops/KayX-ops/tree/main/projects/mzansi-metro-connect"><small>2026 · Network design</small><b>Three cities, 22 devices ↗</b><span>Follow a DNS fault from Cape Town to the wrong server.</span></a></li>
+<li><a href="#branch-demo"><small>2026 · Automation</small><b>Branch recovery ↓</b><span>Break a WAN link and test a backup path.</span></a></li>
+<li><a href="#skills"><small>In progress</small><b>CCNA preparation</b><span>Practising routing, switching and independent troubleshooting.</span></a></li></ol></section><section id="flagship" aria-labelledby="flagname">
 <div class="fstory"><small>★ &nbsp; Flagship project &nbsp; / &nbsp; 13</small>
 <h2 id="flagname">Pretoria Branch <br>Recovery</h2>
 <p class="fhook">The router could ping. The till couldn’t reach the order service.</p>
@@ -126,6 +197,22 @@ section+section,footer{border-top:1px solid var(--edge)}.section{padding:50px 0}
 <div id="fread"><div id="ftime"><b id="elapsed"></b><span id="tlabel"></span></div>
 <div class="replayTrack" aria-hidden="true"><i id="progressFill"></i></div><div id="routeStatus" role="status"></div><p id="fdesc"></p></div>
 <div id="ftimeline"></div><div class="ffoot"><button type="button" id="freplay">▶ &nbsp; Replay incident</button><a href="https://github.com/KayX-ops/KayX-ops/tree/main/projects/branch-recovery/evidence">View logs ↗</a></div>
+</div><div id="branch-demo" aria-labelledby="simtitle">
+<div class="labHead"><div><small>Interactive simulation · No live traffic</small>
+<h3 id="simtitle">Can you keep the till online?</h3></div><button id="restartSim">↺ Reset lab</button></div>
+<p>Disconnect the primary WAN. Then try losing both links. Select a device to inspect its settings.</p>
+<div class="simGrid">
+<div class="simDiagram">
+<div id="nodes" aria-label="Branch topology">
+<button data-node="till">Till</button><i></i><button data-node="sw">Switch</button><i></i><button data-node="edge" aria-pressed="true">Router</button>
+</div>
+<div class="legs"><div class="wire" id="wireP"><button data-node="primary">Primary</button></div><div class="wire" id="wireB"><button data-node="backup">Backup</button></div></div>
+<button class="orders" data-node="orders">orders.test</button>
+</div>
+<div class="simInspect"><small id="devLabel">Router</small><pre id="configOut"></pre><p id="devHelp"></p></div></div>
+<div class="labControls"><button id="cutP">Disconnect primary</button><button id="cutB">Disconnect backup</button><button id="sendTest">Test request →</button></div>
+<div class="simFeedback" role="status"><strong id="labState"></strong><span id="labMessage"></span></div>
+<p class="labFoot">Illustrative topology with an added access switch. The Linux test uses a direct till-to-router link. Timings here are illustrative. See the recorded replay above for measured results.</p>
 </div></section>
 </main><footer><span>Michael Kopano Matthews · Pretoria</span><span>Illustrative routes · Geography by Natural Earth</span><a href="#overview">Back to top</a></footer>
 <script>
@@ -171,13 +258,38 @@ function watchPanel(node){
   entrances.observe(node);
 }
 all('.skillset svg path').forEach(p=>p.setAttribute('pathLength','1'));
-all('.section>h2,.skillset article,#projects>.sub,.filters,#about>div,#flagship').forEach(watchPanel);
-function show(n){if(entrances)all('.work a').forEach(node=>entrances.unobserve(node));all('.filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('.work').innerHTML=entries.filter(e=>!n||e[0]===n-1).map(([i,title,desc,url,tags])=>'<a href="'+url+'"><small>'+(url==='#flagship'?'★ Flagship demo':categories[i])+'</small><h3>'+title+'</h3><p>'+desc+'</p><span>'+tags+'</span></a>').join('');all('.work a').forEach(watchPanel)}
+all('.section>h2,.skillset article,#projects>.sub,.filters,#about>div,#pathway,#flagship').forEach(watchPanel);
+const pathsMini=[
+['Till','Edge','Orders'],['Agent','SNMP','Zabbix'],['CPT','JHB','PTA'],['Access','LACP','Core'],['Client','PAT','ISP'],['DHCP','DNS','TCP'],['Staff','VPN','Branch'],['Finance','Trunk','Gateway'],['LAN','WAN','Return'],['Guest','ACL','Portal'],['React','API','SQL'],['Sales','API','Stock'],['Report','Django','Status']
+];
+function previewPath(title){
+ const path=pathsMini[entries.findIndex(e=>e[1]===title)];
+ return '<span class="miniPath" aria-label="Conceptual flow: '+path.join(' to ')+'">'+path.map(node=>'<b>'+node+'</b>').join('<i></i>')+'</span>'
+}
+function show(n){if(entrances)all('.work a').forEach(node=>entrances.unobserve(node));all('.filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('.work').innerHTML=entries.filter(e=>!n||e[0]===n-1).map(([i,title,desc,url,tags])=>'<a href="'+url+'"><small>'+(url==='#flagship'?'★ Flagship demo':categories[i])+'</small><h3>'+title+'</h3><p>'+desc+'</p><span>'+tags+'</span>'+previewPath(title)+'</a>').join('');all('.work a').forEach(watchPanel)}
 ;['All work',...categories].forEach((s,n)=>{let b=document.createElement('button');b.textContent=s+' ('+entries.filter(e=>!n||e[0]===n-1).length+')';b.onclick=()=>show(n);$('.filters').append(b)});show(0);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let paused=reduce, time=0, yaw=15, tilt=-11, drag=null, frame=0, last=0, start=performance.now();
 const nums=all('.stat b'),vals=[entries.length,7,3];
 const canvas=$('#earth'),ctx=canvas.getContext('2d'),cities=all('.city'),note=$('.citynote'),deg=Math.PI/180;
+// Travel on the same three illustrative curves as the city markers.
+let packetStep=0;
+const packetLabel=$('#journey');
+function followScroll(){
+ if(paused)return;
+ const box=canvas.getBoundingClientRect();
+ const from=Math.max(0,box.top+scrollY-innerHeight*.2);
+ const until=box.top+scrollY+box.height*.45;
+ packetStep=3*Math.max(0,Math.min(1,(scrollY-from)/Math.max(1,until-from)));
+ const caption=packetStep===0?'Scroll to trace a packet ↓':packetStep>=3?'Delivered · Pretoria':['Pretoria → Cape Town','Cape Town → Johannesburg','Johannesburg → Pretoria'][Math.floor(packetStep)];
+ if(packetLabel.textContent!==caption)packetLabel.textContent=caption;
+}
+addEventListener('scroll',followScroll,{passive:true});addEventListener('resize',followScroll);followScroll();
+const typed=$('#typedLine'),cmd='show ip ospf neighbor';
+if(!reduce){
+ typed.textContent='';let pos=0;
+ const write=setInterval(()=>{typed.textContent=cmd.slice(0,++pos);if(pos===cmd.length)clearInterval(write)},85)
+}
 const stops=[[28.19,-25.75],[28.05,-26.20],[18.42,-33.92]];
 const story=[
 ['Pretoria','The branch alarm cleared 44 seconds after it opened.','Inspect the SNMP log',labs.replace('/tree/','/blob/')+'03-noc/observations.txt'],
@@ -191,7 +303,7 @@ function pick(i){
 }
 cities.forEach((b,i)=>{b.onclick=()=>pick(i);b.setAttribute('aria-pressed','false')});$('.citynote button').onclick=()=>pick(-1);document.addEventListener('keydown',e=>{if(e.key==='Escape')pick(-1)});
 function icon(){const b=$('#pause');b.title=paused?'Play animation':'Pause animation';b.setAttribute('aria-label',b.title);b.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="'+(paused?'M6 3L21 12 6 21Z':'M5 4H10V20H5ZM14 4H19V20H14Z')+'"/></svg>'}
-icon();$('#pause').onclick=()=>{paused=!paused;icon();draw()};$('#reset').onclick=()=>{yaw=15;tilt=-11;time=0;pick(-1)};
+icon();$('#pause').onclick=()=>{paused=!paused;followScroll();if(paused)packetLabel.textContent='Animation paused';icon();draw()};$('#reset').onclick=()=>{yaw=15;tilt=-11;time=0;pick(-1)};
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,tilt];pick(-1)};
 canvas.onpointermove=e=>{if(drag){yaw=drag[2]-(e.clientX-drag[0])*.35;tilt=Math.max(-65,Math.min(65,drag[3]+(e.clientY-drag[1])*.3));draw()}};
 canvas.onlostpointercapture=()=>{drag=null};
@@ -235,6 +347,13 @@ function draw(){
  }
  [[-1,52,-146,-70],[54,25,135,-48],[-16,14,-138,-20],[62,-19,92,87],[-21,-29,-80,65],[33,31,67,-70]].forEach(([l,v,x,y],i)=>route(proj(l,v),ll[i%3],[x,y],false,i));
  route(ll[0],ll[2],[-100,-55],true,1);route(ll[2],ll[1],[72,88],true,2);route(ll[1],ll[0],[60,2],true,3);
+ if(!paused){
+  const idx=Math.min(2,Math.floor(packetStep)),loc=[0,2,1,0],p=ll[loc[idx]],q=ll[loc[idx+1]],bend=[[-100,-55],[72,88],[60,2]][idx];
+  if(p[2]>0&&q[2]>0){
+   const t=packetStep-idx,m=1-t,x=m*p[0]+t*q[0]+2*m*t*bend[0],y=m*p[1]+t*q[1]+2*m*t*bend[1];
+   halo(x,y,24,[[0,'#fff'],[.26,'#ffe897'],[1,'#ffbd1000']]);circle(x,y,7,'#fff');circle(x,y,4,'#142446')
+  }
+ }
  ll.forEach(([x,y,z],i)=>{
   let [tx,ty]=targets[i];
   if(z<=0)return;
@@ -428,5 +547,60 @@ if('IntersectionObserver' in window){
  totals.forEach(n=>obs.observe(n));
 }
 check();
+})();
+</script><script>
+(()=>{
+const q=s=>document.querySelector(s), sim=q('#branch-demo'),nodeBtns=[...sim.querySelectorAll('[data-node]')];
+let up,active,selected='edge',phase,waiting,healthy;
+const other=p=>p==='primary'?'backup':'primary';
+const wan={primary:['192.0.2.1','192.0.2.2'],backup:['198.51.100.1','198.51.100.2']};
+function inspect(key){
+ selected=key;
+ nodeBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.node===key)));
+ const examples={
+ till:['Till · Linux client','10.20.0.10/24\nvia 10.20.0.1\nDNS 203.0.113.10','Two extra sources, .11 and .12, test the WAN paths independently.'],
+ sw:['Switch · Cisco IOS example','interface Fa0/1\n switchport mode access\n switchport access vlan 20','An illustrative access port for the till. The router-facing port would share VLAN 20.'],
+ edge:['Router · Policy table 110','203.0.113.10/32 via\n'+wan[active][1]+' dev '+active+'\nsource 10.20.0.10','Only till traffic to the service changes paths. Both WANs have source translation.'],
+ orders:['Order service · Read-only','203.0.113.10:8080\nGET /ready HTTP/1.1\nHost: orders.test','The check requires HTTP 200, a ready response and the expected translated source. No order is submitted.']
+ };
+ for(const p of Object.keys(wan))examples[p]=[p+' WAN · '+(up[p]?'up':'down'),wan[p][0]+'/30\npeer '+wan[p][1]+'\n'+(p===active?'Selected route':'Standby path'),p==='primary'?'BIRD uses OSPF on this link. The controller also checks application health.':'An independent probe tests the reserve path before it carries till traffic.'];
+ const [label,config,help]=examples[key];q('#devLabel').textContent=label;q('#configOut').textContent=config;q('#devHelp').textContent=help;
+}
+function paint(message){
+ for(const [p,k] of [['primary','P'],['backup','B']]){
+  const wire=q('#wire'+k);wire.dataset.state=!up[p]?'down':p===active?'selected':'ready';
+  wire.querySelector('button').textContent=(k==='P'?'Primary':'Backup')+' · '+(!up[p]?'down':p===active?'active':'ready');
+  q('#cut'+k).textContent=(up[p]?'Disconnect ':'Restore ')+p;
+ }
+ q('#labState').textContent=phase;
+ q('#labMessage').textContent=message;
+ inspect(selected);
+}
+function reset(){
+ clearTimeout(waiting);up={primary:true,backup:true};active='primary';healthy=0;selected='edge';phase='Online · Primary';paint('HTTP 200 · The service sees 192.0.2.1.');
+}
+function settle(){
+ if(!up[active]){
+  if(!up[other(active)]){phase='Escalated';paint('Neither WAN works. Hold the route and restore a link.');return}
+  const standby=other(active);
+  if(++healthy<2){phase='Checking alternate path';paint('First check passed on '+standby+'. Waiting for a second healthy request.');waiting=setTimeout(settle,1000);return}
+  active=standby;phase='Recovered · '+active;paint('HTTP 200 · New requests arrive from '+wan[active][0]+'.');return
+ }
+ if(active==='backup'&&up.primary){
+  if(++healthy<5){phase='Backup active';paint('Primary healthy · '+healthy+' of 5 checks before returning.');waiting=setTimeout(settle,750);return}
+  active='primary';phase='Primary restored';paint('Five checks passed. New requests use 192.0.2.1 again.');return
+ }
+ phase='Online · '+active;paint(up[other(active)]?'Both WANs available.':'Service is available but there is no working standby.');
+}
+function toggle(p){
+ clearTimeout(waiting);healthy=0;up[p]=!up[p];inspect(p);
+ if(!up[active]){
+  phase='Request failed';paint('Checking the other WAN before changing the route.');waiting=setTimeout(settle,850);
+ }else settle()
+}
+nodeBtns.forEach(b=>b.onclick=()=>inspect(b.dataset.node));
+q('#cutP').onclick=()=>toggle('primary');q('#cutB').onclick=()=>toggle('backup');q('#restartSim').onclick=reset;
+q('#sendTest').onclick=()=>{inspect('orders');paint(up[active]?'GET /ready → HTTP 200 · Source '+wan[active][0]+' via '+active+'.':'GET /ready → timeout · No response on '+active+'.')};
+reset();
 })();
 </script></body></html>
