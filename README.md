@@ -1,6 +1,6 @@
-[![Michael Kopano Matthews | 12 projects and cases, 6 CI jobs passed and 3 connected cities. Open the interactive engineering portfolio.](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/profile/engineering.svg)](https://kayx-ops.effortlessamity8.chatgpt.site/)
+[![Michael Kopano Matthews | 12 projects and cases, 6 CI jobs passed and 3 connected cities. Open the interactive engineering portfolio.](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/profile/engineering.svg)](https://kayx-ops.github.io/)
 
-**[Explore the interactive portfolio](https://kayx-ops.effortlessamity8.chatgpt.site/)** · [Technical skills](https://kayx-ops.effortlessamity8.chatgpt.site/#skills) · [Projects and investigations](https://kayx-ops.effortlessamity8.chatgpt.site/#projects) · [LinkedIn](https://www.linkedin.com/in/kopano-michael-5a77912a9/)
+**[Explore the interactive portfolio](https://kayx-ops.github.io/)** · [Technical skills](https://kayx-ops.github.io/#skills) · [Projects and investigations](https://kayx-ops.github.io/#projects) · [LinkedIn](https://www.linkedin.com/in/kopano-michael-5a77912a9/)
 
 **Open to junior network support, NOC and software development roles** · Pretoria, South Africa
 
