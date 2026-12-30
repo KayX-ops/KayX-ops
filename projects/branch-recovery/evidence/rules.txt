@@ -1,0 +1,9 @@
+0:	from all lookup local
+110:	from 10.20.0.10 to 203.0.113.10 lookup 110
+111:	from 10.20.0.11 to 203.0.113.10 lookup 111
+112:	from 10.20.0.12 to 203.0.113.10 lookup 112
+210:	from 10.20.0.10 to 203.0.113.10 unreachable
+211:	from 10.20.0.11 to 203.0.113.10 unreachable
+212:	from 10.20.0.12 to 203.0.113.10 unreachable
+32766:	from all lookup main
+32767:	from all lookup default

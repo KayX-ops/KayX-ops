@@ -1,0 +1,14 @@
+table ip branch {
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related accept
+		iifname "lan" ip saddr 10.20.0.0/24 ip daddr 203.0.113.10 udp dport 53 accept
+		iifname "lan" ip saddr 10.20.0.0/24 ip daddr 203.0.113.10 tcp dport 8080 accept
+	}
+
+	chain post {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "primary" ip saddr 10.20.0.0/24 counter packets 0 bytes 0 masquerade
+		oifname "backup" ip saddr 10.20.0.0/24 counter packets 0 bytes 0 masquerade
+	}
+}

@@ -1,0 +1,4 @@
+BIRD 2.14 ready.
+backbone:
+Router ID   	Pri	     State     	DTime	Interface  Router IP
+10.255.0.2  	  1	Full/PtP  	 3.963	primary    192.0.2.2

@@ -1,0 +1,32 @@
+[
+  {
+    "fault": "http",
+    "detect_s": 1.696,
+    "verified_s": 3.869,
+    "switches": 1
+  },
+  {
+    "fault": "dns",
+    "detect_s": 1.538,
+    "verified_s": 3.497,
+    "switches": 1
+  },
+  {
+    "fault": "shared",
+    "detect_s": 1.68,
+    "verified_s": 2.472,
+    "switches": 0
+  },
+  {
+    "fault": "pat",
+    "detect_s": 1.544,
+    "verified_s": 3.514,
+    "switches": 1
+  },
+  {
+    "fault": "link",
+    "detect_s": 1.541,
+    "verified_s": 3.506,
+    "switches": 1
+  }
+]
