@@ -1,7 +1,7 @@
 # Mzansi Metro Connect
 
-> **Change** · Cape Town reached the mail server over FTP. I corrected the DNS record from .40 to .50.  
-> **Result** · A fresh lookup returned .50 and the client downloaded all 341 bytes of metro.txt in Packet Tracer.
+> **Result** · The Cape Town user downloaded the full 341-byte file.  
+> **How I checked** · The server name pointed to the mail server. I corrected the address and confirmed the new lookup and download in Packet Tracer.
 
 **Michael Kopano Matthews** · Cisco Packet Tracer 9.0.1 · Johannesburg, Pretoria and Cape Town
 

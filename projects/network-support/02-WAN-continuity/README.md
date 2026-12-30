@@ -1,7 +1,7 @@
 # 02 / The backup route works in only one direction
 
-> **Change** · HQ had no return path after the primary link failed. I added a floating static route via 10.2.0.5.  
-> **Result** · With the primary down, the Python model selected backup routes in both directions.
+> **Result** · The model showed traffic travelling both ways during a primary link outage.  
+> **How I checked** · Head office lacked a route back to the branch. I added a backup route and checked both directions in Python.
 
 **Ticket** · A branch has paid for a second circuit. During a primary-link outage the branch router selects its backup, yet HQ still appears unreachable. Check the reply path before replacing the cable.
 

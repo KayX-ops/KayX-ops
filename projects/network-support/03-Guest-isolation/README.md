@@ -1,7 +1,7 @@
 # 03 / The guest network reaches a staff workstation
 
-> **Change** · A broad permit matched before the staff deny rule. I applied a replacement inbound ACL with the deny first.  
-> **Result** · The Python model blocked three staff addresses and kept portal access for guests and staff.
+> **Result** · The model blocked guest access to three staff addresses and kept the portal available.  
+> **How I checked** · A rule allowed all traffic too early. I put the staff restriction first and tested guest and staff access in Python.
 
 **Ticket** · A guest can ping a staff PC even though the router has a deny rule. The reception team needs the portal to stay available to both groups.
 

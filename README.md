@@ -1,6 +1,6 @@
 [![Michael Kopano Matthews | 13 projects and cases, 7 CI jobs passed and 3 connected cities. Open the interactive engineering portfolio.](https://raw.githubusercontent.com/KayX-ops/KayX-ops/main/profile/engineering.svg)](https://kayx-ops.github.io/)
 
-**[Interactive portfolio](https://kayx-ops.github.io/)** · **[Download CV (PDF)](https://github.com/KayX-ops/KayX-ops/raw/refs/heads/main/profile/Michael-Matthews-CV.pdf)** · [LinkedIn](https://www.linkedin.com/in/kopano-michael-5a77912a9/) · [Technical skills](https://kayx-ops.github.io/#skills)
+**[Start here · Four project demos](https://kayx-ops.github.io/#featured)** · **[Download CV (PDF)](https://github.com/KayX-ops/KayX-ops/raw/refs/heads/main/profile/Michael-Matthews-CV.pdf)** · [LinkedIn](https://www.linkedin.com/in/kopano-michael-5a77912a9/) · [Technical skills](https://kayx-ops.github.io/#skills)
 
 **Open to graduate and junior roles in software development, IT support and network operations** · Pretoria, South Africa
 
@@ -8,12 +8,31 @@ I build web applications and investigate what happens between a user’s device 
 
 ## Featured projects
 
-| Role | Project and source | Outcome | Demo |
-| --- | --- | --- | --- |
-| Network operations | **[Pretoria Branch Recovery](https://github.com/KayX-ops/KayX-ops/tree/main/projects/branch-recovery)** | The till recovered in 3.869 seconds while a router ping alone missed the fault. | [Replay failover](https://kayx-ops.github.io/#flagship) |
-| NOC monitoring | **[Mzansi NOC](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc)** | Zabbix recorded 44 seconds from alarm to clearance. | [Replay the alert](https://kayx-ops.github.io/#noc-replay) |
-| IT support | **[Mzansi Metro Connect](https://github.com/KayX-ops/KayX-ops/tree/main/projects/mzansi-metro-connect)** | A corrected DNS record restored the Cape Town FTP download. | [Trace the DNS fix](https://kayx-ops.github.io/#metro-case) |
-| Application support | **[Mzansi CloudOps 365](https://github.com/KayX-ops/MzansiCloudOps365)** | Trace a simulated network fault through a React and ASP.NET Core project. | [Try the routing demo](https://kayx-ops.github.io/MzansiCloudOps365/#lab) |
+Choose a role to explore a project. Each demo opens in your browser. The GitHub links lead to the code, lab notes or test results.
+
+### Network operations · Pretoria Branch Recovery
+
+**The till was back online in 3.869 seconds.** In a Linux lab, the router still answered pings while orders failed. The controller tested the backup link and switched traffic.
+
+[Replay the outage](https://kayx-ops.github.io/#flagship) · [View on GitHub](https://github.com/KayX-ops/KayX-ops/tree/main/projects/branch-recovery)
+
+### Network monitoring · Mzansi NOC
+
+**The alert cleared 44 seconds after it opened.** I paused a monitored device and brought it back online. The replay uses the opening and closing times from the Zabbix event log.
+
+[Replay the alert](https://kayx-ops.github.io/#noc-replay) · [View on GitHub](https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc)
+
+### IT support · Mzansi Metro Connect
+
+**A Cape Town user could download files again.** The server name pointed to the wrong machine. I corrected the address and verified the download in Cisco Packet Tracer.
+
+[Follow the fix](https://kayx-ops.github.io/#metro-case) · [View on GitHub](https://github.com/KayX-ops/KayX-ops/tree/main/projects/mzansi-metro-connect)
+
+### Application support · Mzansi CloudOps 365
+
+**A missing return route stopped replies.** In this browser simulation, remove a route and restore it to see exactly where traffic stops and when it recovers.
+
+[Try the simulation](https://kayx-ops.github.io/MzansiCloudOps365/#lab) · [View on GitHub](https://github.com/KayX-ops/MzansiCloudOps365)
 
 [![Mzansi lab verification](https://github.com/KayX-ops/KayX-ops/actions/workflows/mzansi-labs.yml/badge.svg)](https://github.com/KayX-ops/KayX-ops/actions/workflows/mzansi-labs.yml) [![Pretoria branch recovery](https://github.com/KayX-ops/KayX-ops/actions/workflows/branch-recovery.yml/badge.svg)](https://github.com/KayX-ops/KayX-ops/actions/workflows/branch-recovery.yml)
 

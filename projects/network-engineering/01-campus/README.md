@@ -1,7 +1,7 @@
 # Can Finance get a new DHCP lease after a link fails?
 
-> **Change** · One link in the campus bundle went down. I forced Finance to request a fresh DHCP lease over the surviving link.  
-> **Result** · The Linux client obtained 10.10.20.100 and reached both Sales and the DHCP server.
+> **Result** · Finance got a new address and could still reach Sales.  
+> **How I checked** · I disconnected one of two links. The Linux client requested a fresh lease over the remaining link and received 10.10.20.100.
 
 [Network engineering](../) / Campus switching · Walkthrough 01
 

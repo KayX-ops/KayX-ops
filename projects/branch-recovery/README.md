@@ -1,7 +1,7 @@
 # Pretoria branch recovery
 
-> **Change** · The till lost HTTP access while router pings passed. The controller tested DNS and HTTP before switching WANs.  
-> **Result** · The till received HTTP 200 after 3.869 seconds in the recorded Linux run.
+> **Result** · The till reached the order service again in 3.869 seconds.  
+> **How I checked** · Router pings still worked during the outage. The controller checked the backup connection and switched the till to it.
 
 **Michael Kopano Matthews · Network engineering lab · AI-assisted implementation**
 

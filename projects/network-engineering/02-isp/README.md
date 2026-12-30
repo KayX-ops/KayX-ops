@@ -1,7 +1,7 @@
 # The router can ping. Why is the customer still offline?
 
-> **Change** · The backup route worked, but customer requests timed out. I moved PAT to the backup interface.  
-> **Result** · After a 3,002 ms timeout, the provider logged HTTP 200 from the backup address.
+> **Result** · The customer’s web request succeeded over the backup link.  
+> **How I checked** · After a three-second timeout, I corrected address translation on the backup link. The provider logged a successful HTTP 200 response.
 
 [Network engineering](../) / ISP operations · Walkthrough 02
 

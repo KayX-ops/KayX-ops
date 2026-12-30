@@ -1,7 +1,7 @@
 # The link is up. Should the ticket close?
 
-> **Change** · A paused endpoint stopped sending SNMP data. I resumed it after Zabbix raised a missing-data alert.  
-> **Result** · The Zabbix log shows the alert cleared 44 seconds after it opened.
+> **Result** · The alert cleared 44 seconds after it opened.  
+> **How I checked** · I paused a monitored device until Zabbix flagged missing data. The event log confirmed recovery after I resumed the device.
 
 [Network engineering](../) / Network operations · Walkthrough 03
 

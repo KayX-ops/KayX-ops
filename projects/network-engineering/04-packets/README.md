@@ -1,7 +1,7 @@
 # A DNS reply arrived. Where did it send the client?
 
-> **Change** · A test rule dropped a ping and the first TCP connection attempt. I traced the retry and removed the rule.  
-> **Result** · The capture shows a retry after 1.024 seconds, HTTP 200 and a successful final ping.
+> **Result** · The web request succeeded after a 1.024-second retry.  
+> **How I checked** · A test rule dropped the first connection attempt. The capture showed a successful retry and a final ping reply after I removed the rule.
 
 [Network engineering](../) / Packet analysis · Walkthrough 04
 
